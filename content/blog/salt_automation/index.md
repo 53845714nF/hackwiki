@@ -1,5 +1,5 @@
 ---
-title: "Salt-Automatisierung: ein Wintermärchen"
+title: "Salt-Automatisierung: ein Wintermärchen 🎅"
 date: 2026-12-13T11:28:31+01:00
 draft: false
 hideLastModified: true
@@ -137,10 +137,10 @@ Damit das alles nicht nur lokal läuft, nutze ich Gitea Actions. Es gibt zwei Wo
 
 {{< ascii title="git push origin master" color="green" effect="flicker" caption="Vom Renovate-PR bis zum Minion" >}}
 ┌──────────┐    ┌───────┐    ┌───────┐    ┌───────────┐    ┌──────────────┐        ┌────────┐
-│ Renovate ├───►│ Merge ├───►│ Tests ├───►│ deploy.py ├───►│ Salt-Master  ├──┬────►│ Minion │
+│ Renovate ├───>│ Merge ├───>│ Tests ├───>│ deploy.py ├───>│ Salt-Master  ├──┬────>│ Minion │
 └──────────┘    └───────┘    └───────┘    └───────────┘    │ (Salt-API)   │  │     └────────┘
                                                            └──────────────┘  │     ┌────────┐
-                                                                             └────►│ Minion │
+                                                                             └────>│ Minion │
                                                                                    └────────┘
 {{< /ascii >}}
 

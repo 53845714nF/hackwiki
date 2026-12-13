@@ -1,0 +1,85 @@
+{{- /*
+  Wie das codeFile aus dem Theme (Tab mit Sprach-Logo + Code),
+  zusätzlich mit Download- und Kopier-Button.
+
+  Verwendung:
+    {{< codeFile file="/content/blog/post/deploy.py" language="Python" title="deploy.py" icon="Python" >}}
+
+  Der Code ist standardmäßig eingeklappt (nur Kopfzeile + Buttons).
+
+  Optional:
+    download="false"   Download-Button ausblenden
+    open="true"        Code direkt ausgeklappt anzeigen
+*/ -}}
+{{ $id := delimit (seq 15 | shuffle) "" "" }}
+
+{{ $file     := .Get "file" }}
+{{ $content  := readFile $file }}
+{{ $title    := .Get "title" }}
+{{ $icon     := "" }}
+{{ $language := "" }}
+{{ $name     := path.Base $file }}
+{{ $lines    := len (split (strings.TrimRight "\n" $content) "\n") }}
+{{ $open     := eq (printf "%v" (.Get "open")) "true" }}
+{{ $de       := eq .Page.Language.Lang "de" }}
+
+{{ if .Get "language" }}
+  {{ $language = .Get "language" }}
+{{ end }}
+
+{{ if .Get "icon" }}
+  {{ $icon = printf "%s" (.Get "icon") }}
+{{ end }}
+
+{{- /* Datei veröffentlichen: als Page-Resource, sonst als eigene Datei unter /downloads/ */ -}}
+{{ $dl := "" }}
+{{ if ne (printf "%v" (.Get "download")) "false" }}
+  {{ with .Page.Resources.Get $name }}
+    {{ $dl = .RelPermalink }}
+  {{ else }}
+    {{ $dl = (resources.FromString (printf "downloads/%s" $name) $content).RelPermalink }}
+  {{ end }}
+{{ end }}
+
+
+
+<div class="container code-file{{ if $open }} is-open{{ end }}">
+<div class="tabs is-medium is-marginless"> <!-- is-boxed is-toggle -->
+    <ul class="is-marginless">
+      <li class="is-active" data-target="{{ $id }}">
+        <a>
+          {{- partial "icon.html" (dict "context" . "icon" $icon ) -}}
+          <span>{{ $title }}</span>
+        </a>
+      </li>
+    </ul>
+</div>
+    <div class="code-file__actions">
+      <button type="button" class="code-file__btn code-file__toggle" aria-expanded="{{ $open }}" aria-controls="{{ $id }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span data-show="{{ if $de }}Anzeigen{{ else }}Show{{ end }}" data-hide="{{ if $de }}Einklappen{{ else }}Hide{{ end }}">{{ if $open }}{{ if $de }}Einklappen{{ else }}Hide{{ end }}{{ else }}{{ if $de }}Anzeigen{{ else }}Show{{ end }}{{ end }}</span>
+      </button>
+      <button type="button" class="code-file__btn code-file__copy" data-copied="{{ if $de }}Kopiert!{{ else }}Copied!{{ end }}" title="{{ if eq .Page.Language.Lang "de" }}Code kopieren{{ else }}Copy code{{ end }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span>{{ if eq .Page.Language.Lang "de" }}Kopieren{{ else }}Copy{{ end }}</span>
+      </button>
+      {{- with $dl }}
+      <a class="code-file__btn" href="{{ . }}" download="{{ $name }}" title="{{ $name }} herunterladen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span>{{ if eq $.Page.Language.Lang "de" }}Download{{ else }}Download{{ end }}</span>
+      </a>
+      {{- end }}
+    </div>
+    <div class="code-file__meta">
+      <span><strong>{{ $name }}</strong> · {{ $lines }} {{ if $de }}Zeilen{{ else }}lines{{ end }}</span>
+    </div>
+    <div id="{{ $id }}" class="code-file__body">
+      <pre class="pre-colorless">
+        {{- if not (eq $language "") -}}
+        <code class="code-highlight language-{{ $language }}">{{ $content }}</code>
+        {{- else -}}
+        <code class="code-highlight">{{ $content }}</code>
+        {{- end -}}
+      </pre>
+    </div>
+</div>

@@ -1,0 +1,146 @@
+{{- /* Untere Navigationsleiste, nur auf Mobilgeräten sichtbar (< 1024px) */ -}}
+{{- $page := . -}}
+{{- $homeText := .Site.Params.homepage.linkText | default (i18n "homepage") -}}
+{{- $blog := .Site.GetPage "/blog" -}}
+{{- $about := .Site.GetPage "/about" -}}
+{{- $section := .Section -}}
+
+{{- /* Sprachwechsel: Übersetzung der aktuellen Seite, sonst Startseite der anderen Sprache */ -}}
+{{- $other := "" -}}
+{{- range .Translations -}}{{- if not $other -}}{{- $other = . -}}{{- end -}}{{- end -}}
+{{- if not $other -}}
+  {{- range .Site.Home.AllTranslations -}}
+    {{- if and (not $other) (ne .Language.Lang $page.Site.Language.Lang) -}}{{- $other = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<nav class="bottom-nav" aria-label="Mobile Navigation">
+  <a href="{{ "/" | relLangURL }}" class="bottom-nav__item{{ if .IsHome }} is-active{{ end }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>
+    <span>{{ $homeText }}</span>
+  </a>
+  {{- with $blog }}
+  {{- $active := and (eq $section "blog") (not $page.IsHome) }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item{{ if $active }} is-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $about }}
+  {{- $active := eq $section "about" }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item{{ if $active }} is-active{{ end }}"{{ if $active }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    <span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $other }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
+    <span>{{ upper .Language.Lang }}</span>
+  </a>
+  {{- end }}
+</nav>
+
+<style>
+.bottom-nav { display: none; }
+
+@media screen and (max-width: 1023px) {
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 9000;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    height: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: rgba(255, 255, 255, .94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid #e3e8ef;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, .06);
+  }
+
+  .bottom-nav__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    color: #7a869a;
+    font-size: .7rem;
+    line-height: 1;
+    text-decoration: none;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bottom-nav__item svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .bottom-nav__item:hover,
+  .bottom-nav__item:focus-visible,
+  .bottom-nav__item.is-active {
+    color: #6495ed;
+  }
+
+  .bottom-nav__item.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 30%; right: 30%;
+    height: 2px;
+    border-radius: 0 0 2px 2px;
+    background: currentColor;
+  }
+
+  /* Burger-Menü rechts + aufklappbares Menü weg: die untere Leiste ersetzt es */
+  .navbar-brand > a.navbar-item.is-hidden-desktop,
+  .navbar .navbar-menu,
+  .navbar .navbar-menu.is-active {
+    display: none !important;
+  }
+
+  .mobile-theme-toggle {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* Platz schaffen, damit Footer und Back-to-top nicht verdeckt werden */
+  body { padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px)); }
+  #backtotop { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* Dark Mode: Terminal-Look */
+  html.dark-mode .bottom-nav {
+    background: rgba(5, 8, 10, .97);
+    border-top: 1px solid var(--border-strong);
+    box-shadow: 0 -8px 30px -12px var(--neon-glow);
+  }
+
+  html.dark-mode .bottom-nav__item {
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  html.dark-mode .bottom-nav__item:hover,
+  html.dark-mode .bottom-nav__item:focus-visible,
+  html.dark-mode .bottom-nav__item.is-active {
+    color: var(--neon);
+    text-shadow: 0 0 8px var(--neon-glow);
+  }
+
+  html.dark-mode .bottom-nav__item.is-active svg,
+  html.dark-mode .bottom-nav__item:hover svg {
+    filter: drop-shadow(0 0 5px var(--neon-glow));
+  }
+
+  html.dark-mode .bottom-nav__item.is-active::before {
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon-glow);
+  }
+}
+</style>

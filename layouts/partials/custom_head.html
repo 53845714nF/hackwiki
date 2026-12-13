@@ -7,3 +7,8 @@
   }
 })();
 </script>
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+{{- $scCss := resources.Get "css/shortcodes.css" | resources.Minify | resources.Fingerprint -}}
+{{- $scJs  := resources.Get "js/shortcodes.js" | resources.Minify | resources.Fingerprint -}}
+<link rel="stylesheet" href="{{ $scCss.RelPermalink }}" integrity="{{ $scCss.Data.Integrity }}">
+<script defer src="{{ $scJs.RelPermalink }}" integrity="{{ $scJs.Data.Integrity }}"></script>

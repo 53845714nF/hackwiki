@@ -38,7 +38,7 @@ params:
 
   # option to specify the favicon image of the site
   # the path is relative to the folder "assetDir" of this configuration
-  favicon: "/images/favicon.svg"
+  favicon: "/images/favicon.png"
   jsMinify: true
   cssMinify: true
   cssIntegrity: true
@@ -61,7 +61,7 @@ params:
   sidebar:
     # option to specify the logo of the sidebar
     # the starting folder is configure in "assetDir" of this file
-    logo: "/images/refresh-square.svg"
+    logo: "/images/hackwiki_klein.png"
     # option to specify the font of the sidebar
     fontFamily: "Inter" 
 
@@ -88,7 +88,7 @@ params:
   footer:
     # option to specify the logo in the footer
     # the starting folder is configure in "assetDir" of this file
-    logo: "/images/refresh-square.svg"
+    logo: "/images/hackwiki_klein.png"
     email: 
       title: blog[at]hackwiki.de
     linkedin: 
@@ -129,7 +129,7 @@ languages:
       # i.e., the parameters of the default language
       # won't be inherited.
       footer:
-        logo: "/images/refresh-square.svg"
+        logo: "/images/hackwiki_klein.png"
         email: 
           title: blog[at]hackwiki.de
         linkedin: 
