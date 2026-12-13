@@ -1,0 +1,231 @@
+{{- /*
+  ASCII-Art im Terminal-Look.
+
+  Verwendung:
+    {{< ascii title="root@hackwiki:~" color="green" effect="flicker" caption="Beschreibung" >}}
+     _   _            _              _ _    _
+    | | | | __ _  ___| | ____      _(_) | _(_)
+    ...
+    {{< /ascii >}}
+
+  Parameter (alle optional):
+    title    Text in der Fensterleiste           (Default: "root@hackwiki:~")
+    color    green | amber | cyan | red | purple | white | rainbow   (Default: green)
+    effect   none | flicker | glitch | type | scan                 (Default: none)
+    fit      true = Schrift automatisch an Breite anpassen          (Default: true)
+    bar      false = Fensterleiste ausblenden                       (Default: true)
+    caption  Bildunterschrift unter dem Fenster
+    size     feste Schriftgröße, z.B. "10px" (deaktiviert fit)
+*/ -}}
+{{- $title   := .Get "title"   | default "root@hackwiki:~" -}}
+{{- $color   := .Get "color"   | default "green" -}}
+{{- $effect  := .Get "effect"  | default "none" -}}
+{{- $caption := .Get "caption" -}}
+{{- $size    := .Get "size" -}}
+{{- $fit     := ne (printf "%v" (.Get "fit")) "false" -}}
+{{- if $size }}{{ $fit = false }}{{ end -}}
+{{- $bar     := ne (printf "%v" (.Get "bar")) "false" -}}
+{{- $art     := replace .Inner "\r" "" | strings.TrimRight " \n\t" | strings.TrimLeft "\n" -}}
+{{- $lines   := split $art "\n" -}}
+
+{{- if not (.Page.Store.Get "asciiArtAssets") -}}
+{{- .Page.Store.Set "asciiArtAssets" true -}}
+<style>
+.ascii-term {
+  --ascii-fg: #39ff14;
+  --ascii-glow: rgba(57, 255, 20, .55);
+  --ascii-bg: #05090a;
+  margin: 2rem auto;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ascii-bg);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 18px 40px -12px rgba(0,0,0,.7), 0 0 40px -10px var(--ascii-glow);
+  position: relative;
+}
+.ascii-term.c-amber  { --ascii-fg: #ffb000; --ascii-glow: rgba(255,176,0,.5);   --ascii-bg: #0c0802; }
+.ascii-term.c-cyan   { --ascii-fg: #00f0ff; --ascii-glow: rgba(0,240,255,.5);   --ascii-bg: #020a0c; }
+.ascii-term.c-red    { --ascii-fg: #ff2a4d; --ascii-glow: rgba(255,42,77,.5);   --ascii-bg: #0d0305; }
+.ascii-term.c-purple { --ascii-fg: #c77dff; --ascii-glow: rgba(199,125,255,.5); --ascii-bg: #08040d; }
+.ascii-term.c-white  { --ascii-fg: #e8f0ff; --ascii-glow: rgba(200,220,255,.4); --ascii-bg: #07080b; }
+.ascii-term.c-rainbow{ --ascii-fg: #fff;    --ascii-glow: rgba(255,0,200,.35);  --ascii-bg: #07050b; }
+
+.ascii-term__bar {
+  display: flex; align-items: center; gap: .45rem;
+  padding: .55rem .85rem;
+  background: linear-gradient(#1b1f24, #121518);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  font: 600 .78rem/1 ui-monospace, "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", Consolas, monospace;
+  color: #8b949e;
+  user-select: none;
+}
+.ascii-term__dot { width: .72rem; height: .72rem; border-radius: 50%; flex: none; }
+.ascii-term__dot:nth-child(1) { background: #ff5f56; }
+.ascii-term__dot:nth-child(2) { background: #ffbd2e; }
+.ascii-term__dot:nth-child(3) { background: #27c93f; }
+.ascii-term__title { flex: 1; text-align: center; margin-right: 2.6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ascii-term__copy {
+  background: none; border: 1px solid rgba(255,255,255,.12); color: #8b949e;
+  border-radius: 4px; padding: .2rem .45rem; cursor: pointer; font: inherit;
+}
+.ascii-term__copy:hover { color: var(--ascii-fg); border-color: var(--ascii-fg); }
+
+.ascii-term__screen {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,.035) 0%, transparent 70%), var(--ascii-bg);
+}
+/* CRT-Scanlines + Vignette */
+.ascii-term__screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,.28) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+
+pre.ascii-art {
+  margin: 0 !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  color: var(--ascii-fg) !important;
+  font-family: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace !important;
+  font-size: 13px;
+  line-height: 1.12 !important;
+  letter-spacing: 0;
+  white-space: pre !important;
+  overflow: visible !important;
+  tab-size: 4;
+  text-shadow: 0 0 2px var(--ascii-fg), 0 0 8px var(--ascii-glow), 0 0 18px var(--ascii-glow);
+  width: max-content;
+  margin-inline: auto !important;
+  font-variant-ligatures: none;
+}
+.ascii-art .ascii-line { display: block; }
+
+.c-rainbow pre.ascii-art {
+  background: linear-gradient(90deg, #ff0080, #ff8c00, #ffe600, #00ff88, #00cfff, #a855f7, #ff0080) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important; background-clip: text !important;
+  color: transparent !important;
+  text-shadow: none;
+  filter: drop-shadow(0 0 6px rgba(255,0,200,.35));
+  animation: ascii-rainbow 8s linear infinite;
+}
+@keyframes ascii-rainbow { to { background-position: 300% 0; } }
+
+/* flicker */
+.fx-flicker pre.ascii-art { animation: ascii-flicker 4s infinite steps(1); }
+@keyframes ascii-flicker {
+  0%,100% { opacity: 1; } 3% { opacity: .82; } 6% { opacity: 1; }
+  41% { opacity: .9; } 42% { opacity: 1; } 77% { opacity: .75; } 78% { opacity: 1; }
+}
+
+/* glitch */
+.fx-glitch pre.ascii-art { animation: ascii-glitch 3.5s infinite; }
+@keyframes ascii-glitch {
+  0%, 86%, 100% { transform: none; text-shadow: 0 0 2px var(--ascii-fg), 0 0 8px var(--ascii-glow), 0 0 18px var(--ascii-glow); }
+  87% { transform: translate(-3px, 1px) skewX(-6deg); text-shadow: -3px 0 #ff0050, 3px 0 #00e5ff; }
+  89% { transform: translate(3px, -1px);              text-shadow: 3px 0 #ff0050, -3px 0 #00e5ff; clip-path: inset(10% 0 55% 0); }
+  91% { transform: translate(-2px, 0) skewX(4deg);    text-shadow: -2px 0 #ff0050, 2px 0 #00e5ff; clip-path: inset(60% 0 5% 0); }
+  93% { transform: none; clip-path: none; }
+}
+
+/* scan: Lichtbalken läuft über den Bildschirm */
+.fx-scan .ascii-term__screen::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 30%; top: -30%;
+  pointer-events: none; z-index: 1;
+  background: linear-gradient(to bottom, transparent, var(--ascii-glow), transparent);
+  opacity: .18;
+  animation: ascii-scan 4.5s linear infinite;
+}
+@keyframes ascii-scan { to { top: 100%; } }
+
+/* type: Zeile für Zeile einblenden (wird per JS gestartet) */
+.fx-type .ascii-line { opacity: 0; }
+.fx-type.is-typing .ascii-line { animation: ascii-line-in .08s forwards; animation-delay: calc(var(--i) * 70ms); }
+@keyframes ascii-line-in { to { opacity: 1; } }
+.fx-type .ascii-cursor {
+  display: inline-block; width: .6em; height: 1em; vertical-align: -.12em;
+  background: var(--ascii-fg); box-shadow: 0 0 8px var(--ascii-glow);
+  animation: ascii-blink 1s steps(1) infinite;
+}
+@keyframes ascii-blink { 50% { opacity: 0; } }
+
+.ascii-term__caption {
+  padding: .55rem 1rem; border-top: 1px solid rgba(255,255,255,.06);
+  font: .8rem/1.4 ui-monospace, "DejaVu Sans Mono", Consolas, monospace;
+  color: #8b949e; text-align: center;
+}
+.ascii-term__caption::before { content: "// "; color: var(--ascii-fg); opacity: .7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-term pre.ascii-art, .ascii-term__screen::before { animation: none !important; }
+  .fx-type .ascii-line { opacity: 1; animation: none !important; }
+}
+</style>
+<script>
+(function () {
+  function fit(term) {
+    var screen = term.querySelector('.ascii-term__screen');
+    var pre = term.querySelector('pre.ascii-art');
+    if (!screen || !pre) return;
+    pre.style.fontSize = '13px';
+    var cs = getComputedStyle(screen);
+    var avail = screen.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var w = pre.scrollWidth;
+    if (w > avail) pre.style.fontSize = Math.max(5, 13 * avail / w) + 'px';
+  }
+  function init() {
+    document.querySelectorAll('.ascii-term').forEach(function (term) {
+      if (term.dataset.fit === 'true') fit(term);
+      var btn = term.querySelector('.ascii-term__copy');
+      if (btn) btn.addEventListener('click', function () {
+        var txt = term.querySelector('pre.ascii-art').innerText.replace(/\s+$/, '');
+        navigator.clipboard.writeText(txt).then(function () {
+          btn.textContent = 'copied!';
+          setTimeout(function () { btn.textContent = 'copy'; }, 1500);
+        });
+      });
+      if (term.classList.contains('fx-type')) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { term.classList.add('is-typing'); io.disconnect(); }
+          });
+        }, { threshold: .3 });
+        io.observe(term);
+      }
+    });
+  }
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      document.querySelectorAll('.ascii-term[data-fit="true"]').forEach(fit);
+    }, 120);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+{{- end }}
+<figure class="ascii-term c-{{ $color }} fx-{{ $effect }}" data-fit="{{ $fit }}" role="img" aria-label="{{ $caption | default $title }}">
+  {{- if $bar }}
+  <div class="ascii-term__bar">
+    <span class="ascii-term__dot"></span><span class="ascii-term__dot"></span><span class="ascii-term__dot"></span>
+    <span class="ascii-term__title">{{ $title }}</span>
+    <button class="ascii-term__copy" type="button" aria-label="ASCII-Art kopieren">copy</button>
+  </div>
+  {{- end }}
+  <div class="ascii-term__screen">
+<pre class="ascii-art"{{ with $size }} style="font-size:{{ . }}"{{ end }}>
+{{- range $i, $l := $lines -}}
+<span class="ascii-line" style="--i:{{ $i }}">{{ if eq $l "" }} {{ else }}{{ $l }}{{ end }}</span>
+{{- end -}}
+{{- if eq $effect "type" }}<span class="ascii-line" style="--i:{{ len $lines }}"><span class="ascii-cursor"></span></span>{{ end -}}
+</pre>
+  </div>
+  {{- with $caption }}
+  <figcaption class="ascii-term__caption">{{ . }}</figcaption>
+  {{- end }}
+</figure>

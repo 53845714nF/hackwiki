@@ -21,7 +21,7 @@ Du benötigst Hugo, um die Website zu bauen.
 Außerdem einen Bildbearbeiter deiner Wahl, um mit den Bildern zu arbeiten.
 
 ## 📃 Einen neuen Beitrag erstellen
-```
+```bash
 hugo new blog/<neuer_beitrag>/index.md
 ```
 In der index.md-Datei kannst du den Inhalt des Beitrags hinzufügen. Er wird in Markdown geschrieben.
@@ -30,7 +30,7 @@ Ich verwende viele Emojis in den Beiträgen, damit sie freundlicher wirken, aber
 ### 📷 Alle Metadaten aus einem Bild entfernen
 Ich verwende `exiftool`, um alle Metadaten aus einem Bild zu entfernen.
 
-```
+```bash
 exiftool -all= image.png
 ```
 
@@ -38,7 +38,7 @@ Du kannst `exiftool` mit `sudo apt-get install libimage-exiftool-perl` installie
 
 ### 🗜️ Bildgröße ändern
 Für die Bilder ist es meistens notwendig, sie zu verkleinern. Ich verwende `mogrify`, um die Bilder zu ändern.
-```
+```bash
 mogrify -resize 376x250 image.png
 ```
 
