@@ -12,7 +12,17 @@
     {{- partial "custom_head.html" . }}
   </head>
   <body>
-    {{- block "main" . }}{{ end }}
+    <a class="skip-link" href="#main">{{ if eq site.Language.Lang "de" }}Zum Inhalt springen{{ else }}Skip to content{{ end }}</a>
+    {{- partial "site/header.html" . }}
+    <main id="main" class="site-main" tabindex="-1">
+      {{- block "main" . }}{{ end }}
+    </main>
+    {{- partial "site/footer.html" . }}
+    {{- partial "site/tag-drawer.html" . }}
+    {{- partial "site/bottom-nav.html" . }}
+    <back-to-top>
+      <a class="back-to-top" href="#" aria-label="{{ if eq site.Language.Lang "de" }}Nach oben{{ else }}Back to top{{ end }}">{{ partial "svg.html" "up" }}</a>
+    </back-to-top>
     {{- partial "javascript.html" . }}
   </body>
 </html>

@@ -1,0 +1,17 @@
+{{- define "main" -}}
+<article class="page wrap">
+  <header class="page__header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{- with .Params.subtitle }}<p class="page-subtitle">{{ . }}</p>{{ end }}
+  </header>
+  {{- /* Klasse "content": Markdown-Typografie kommt bis Schritt 4 noch aus Bulma */}}
+  <div class="page__body content">
+    {{ .Content }}
+  </div>
+  {{- if not .Params.hideLastModified }}
+  <footer class="page__meta">
+    {{ i18n "lastModified" }}: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time>
+  </footer>
+  {{- end }}
+</article>
+{{- end -}}

@@ -1,0 +1,33 @@
+{{- /* Untere Navigationsleiste, nur auf schmalen Bildschirmen sichtbar (CSS: layout.css) */ -}}
+{{- $page := . -}}
+{{- $section := .Section -}}
+
+{{- /* Sprachwechsel: Übersetzung der aktuellen Seite, sonst Startseite der anderen Sprache */ -}}
+{{- $other := "" -}}
+{{- range .Translations }}{{ if not $other }}{{ $other = . }}{{ end }}{{ end -}}
+{{- if not $other -}}
+  {{- range site.Home.AllTranslations -}}
+    {{- if and (not $other) (ne .Language.Lang site.Language.Lang) }}{{ $other = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+<nav class="bottom-nav" aria-label="Mobile Navigation">
+  <a href="{{ "/" | relLangURL }}" class="bottom-nav__item"{{ if .IsHome }} aria-current="page"{{ end }}>
+    {{ partial "svg.html" "home" }}<span>{{ site.Params.homepage.linkText | default (i18n "homepage") }}</span>
+  </a>
+  {{- with site.GetPage "/blog" }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item"{{ if and (eq $section "blog") (not $page.IsHome) }} aria-current="page"{{ end }}>
+    {{ partial "svg.html" "book" }}<span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with site.GetPage "/about" }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item"{{ if eq $section "about" }} aria-current="page"{{ end }}>
+    {{ partial "svg.html" "user" }}<span>{{ .Title }}</span>
+  </a>
+  {{- end }}
+  {{- with $other }}
+  <a href="{{ .RelPermalink }}" class="bottom-nav__item" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">
+    {{ partial "svg.html" "globe" }}<span>{{ upper .Language.Lang }}</span>
+  </a>
+  {{- end }}
+</nav>

@@ -1,0 +1,30 @@
+{{- /*
+  Schublade mit allen Stichworten, nach Häufigkeit sortiert.
+  Natives <dialog>: Fokus, Escape und Hintergrund-Sperre macht der Browser.
+  Ohne JavaScript führt der Link in der Kopfleiste auf /tags/.
+*/ -}}
+<tag-drawer>
+  <dialog id="tag-drawer" class="tag-drawer" aria-labelledby="tag-drawer-title">
+    <div class="tag-drawer__header">
+      <h2 id="tag-drawer-title" class="tag-drawer__title">{{ i18n "tags" }}</h2>
+      <form method="dialog">
+        <button class="tag-drawer__close" type="submit" aria-label="Schließen / Close">{{ partial "svg.html" "close" }}</button>
+      </form>
+    </div>
+    <ul class="tag-drawer__list">
+      {{- with site.GetPage "/tags" }}
+      <li class="tag-drawer__all">
+        <a href="{{ .RelPermalink }}"><span class="tag-drawer__name">{{ i18n "allTags" }}</span></a>
+      </li>
+      {{- end }}
+      {{- range site.Taxonomies.tags.ByCount }}
+      <li>
+        <a href="{{ .Page.RelPermalink }}">
+          <span class="tag-drawer__name">{{ .Page.Title }}</span>
+          <span class="tag-drawer__count">{{ .Count }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </dialog>
+</tag-drawer>

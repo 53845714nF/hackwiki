@@ -1,3 +1,1 @@
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-{{- $scCss := resources.Get "css/shortcodes.css" | resources.Minify | resources.Fingerprint -}}
-<link rel="stylesheet" href="{{ $scCss.RelPermalink }}" integrity="{{ $scCss.Data.Integrity }}">

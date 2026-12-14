@@ -28,13 +28,32 @@
   --border-strong: #c3ccd9;
 
   /* Schriften */
-  --font-body: "IBM Plex Sans KR", system-ui, sans-serif;
-  --font-ui: "Inter", system-ui, sans-serif;
+  --font-body: BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Open Sans", var(--font-body);
+  --font-display: "IBM Plex Sans KR", var(--font-body);
+  --font-ui: "Inter", var(--font-body);
   --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
 
   /* Form */
   --radius-s: 6px;
   --radius-m: 10px;
+  --shadow-card: 0 6px 20px -12px rgba(30, 40, 60, .2);
+  --shadow-card-hover: 0 14px 30px -14px rgba(30, 40, 60, .3);
+
+  /* Layout */
+  --wrap-width: 1152px;
+  --wrap-pad: 1.5rem;
+  --header-height: 4rem;
+  --bottom-nav-height: 3.75rem;
+  --header-bg: rgba(252, 252, 253, .78);
+  --header-border: rgba(15, 23, 42, .08);
+  --footer-bg: #444f60;
+  --footer-text: #fff;
+  --footer-link: #98a9c3;
+  --drawer-bg: #344258;
+  --drawer-text: #fff;
+  --btn-bg: #00d1b2;
+  --btn-text: #fff;
 
   color-scheme: light;
 }
@@ -66,18 +85,33 @@ html.dark-mode {
   --border-color: rgba(57, 255, 20, .16);
   --border-strong: rgba(57, 255, 20, .38);
   --navbar-bg: rgba(5, 8, 10, .82);
-  --footer-bg: #030506;
   --sidebar-bg: #070b0d;
+
+  --header-bg: rgba(8, 13, 16, .72);
+  --header-border: var(--border-strong);
+  --footer-bg: #030506;
+  --footer-text: var(--text-color);
+  --drawer-bg: #040709;
+  --drawer-text: var(--text-color);
+  --btn-bg: transparent;
+  --btn-text: var(--neon);
+  --shadow-card: 0 10px 30px -18px rgba(0, 0, 0, .9);
+  --shadow-card-hover: 0 0 0 1px var(--border-strong), 0 18px 40px -18px rgba(0, 0, 0, .9), 0 0 32px -8px var(--neon-glow);
+
+  --font-heading: var(--mono);
+  --font-ui: var(--mono);
 
   color-scheme: dark;
 }
 
 /* Custom Elements sind standardmäßig inline */
 code-file,
-ascii-term {
+ascii-term,
+tag-drawer {
   display: block;
 }
 
-theme-toggle {
+theme-toggle,
+drop-down {
   display: inline-flex;
 }

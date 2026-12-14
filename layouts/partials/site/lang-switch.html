@@ -1,0 +1,29 @@
+{{- /*
+  Sprachwahl: aktuelle Sprache, aufklappbar die anderen.
+  Ziel ist die Übersetzung der Seite, sonst die Startseite der Sprache.
+  <details> funktioniert ohne JavaScript; <drop-down> schließt bei Klick daneben.
+*/ -}}
+{{- $page := . -}}
+{{- $targets := slice -}}
+{{- range site.Home.AllTranslations -}}
+  {{- $lang := .Language.Lang -}}
+  {{- if and (ne $lang site.Language.Lang) (not (in site.Params.hideLanguages $lang)) -}}
+    {{- $target := . -}}
+    {{- range $page.Translations -}}
+      {{- if eq .Language.Lang $lang }}{{ $target = . }}{{ end -}}
+    {{- end -}}
+    {{- $targets = $targets | append $target -}}
+  {{- end -}}
+{{- end -}}
+{{- with $targets }}
+<drop-down class="lang-switch">
+  <details>
+    <summary aria-label="Sprache / Language">{{ upper site.Language.Lang }}</summary>
+    <ul class="lang-switch__menu">
+      {{- range . }}
+      <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">{{ upper .Language.Lang }}</a></li>
+      {{- end }}
+    </ul>
+  </details>
+</drop-down>
+{{- end }}
