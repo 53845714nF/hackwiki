@@ -3,36 +3,8 @@
    Passend zum {{< ascii >}}-Shortcode: Neon-Grün auf Schwarz, Glow, Scanlines.
    ========================================================================== */
 
+/* Farbwerte: siehe assets/css/tokens.css */
 html.dark-mode {
-  --bg-color: #05080a;
-  --bg-elev: #0a1014;
-  --card-bg: #0b1216;
-  --card-bg-2: #0f181d;
-  --code-bg: #04070a;
-  --hover-bg: #12211a;
-
-  --text-color: #cfdcd4;
-  --text-muted: #7f938a;
-  --heading-color: #e8fff0;
-
-  --neon: #39ff14;
-  --neon-soft: #8dff73;
-  --neon-glow: rgba(57, 255, 20, .45);
-  --neon-faint: rgba(57, 255, 20, .08);
-  --cyan: #00e5ff;
-  --cyan-glow: rgba(0, 229, 255, .45);
-  --magenta: #ff2bd6;
-
-  --border-color: rgba(57, 255, 20, .16);
-  --border-strong: rgba(57, 255, 20, .38);
-  --link-color: var(--cyan);
-  --navbar-bg: rgba(5, 8, 10, .82);
-  --footer-bg: #030506;
-  --sidebar-bg: #070b0d;
-
-  --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-
-  color-scheme: dark;
   background-color: var(--bg-color);
   color: var(--text-color);
 }

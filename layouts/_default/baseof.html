@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+  <head>
+    {{- partial "head/theme-init.html" . }}
+    {{- partial "meta.html" . }}
+    <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ site.Title }} - {{ .Title }}{{ end }}{{ end }}</title>
+    {{- with resources.Get site.Params.favicon }}
+    <link rel="icon" href="{{ .RelPermalink }}">
+    {{- end }}
+    {{- partial "css.html" . }}
+    {{- partial "head/scripts.html" . }}
+    {{- partial "custom_head.html" . }}
+  </head>
+  <body>
+    {{- block "main" . }}{{ end }}
+    {{- partial "javascript.html" . }}
+  </body>
+</html>

@@ -3,9 +3,17 @@ languageCode: de-de
 title: Hackwiki
 theme: hugo-refresh
 
-# This options specify where to look for the images used in this config
-# The default value is the "asset" directory of this theme
-assetDir: "static"
+# Neue Pipeline-Dateien (TypeScript, CSS) liegen in assets/.
+# Übergangsweise wird static/ zusätzlich als Asset-Quelle gemountet,
+# damit resources.Get für Bilder, Logos und das alte Theme-CSS/JS weiter funktioniert.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static
+      target: assets
+    - source: static
+      target: static
 
 DefaultContentLanguage: de
 

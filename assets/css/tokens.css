@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Design-Tokens – einzige Quelle für Farben, Schriften und Abstände.
+   Hell ist der Standard, html.dark-mode überschreibt (Terminal/CRT-Look).
+   Neue Styles verwenden nur noch diese Variablen, keine festen Farbwerte.
+   ========================================================================== */
+
+:root {
+  /* Flächen */
+  --bg-color: #fff;
+  --bg-elev: #fcfcfd;
+  --card-bg: #fff;
+  --card-bg-2: #f7f9fc;
+  --code-bg: #23241f;
+  --hover-bg: #f2f5fa;
+
+  /* Text */
+  --text-color: #4a4a4a;
+  --text-muted: #6b7686;
+  --heading-color: #2d3748;
+
+  /* Akzent */
+  --accent: #6495ed;
+  --accent-contrast: #fff;
+  --link-color: var(--accent);
+
+  /* Linien */
+  --border-color: #dbe1ea;
+  --border-strong: #c3ccd9;
+
+  /* Schriften */
+  --font-body: "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  /* Form */
+  --radius-s: 6px;
+  --radius-m: 10px;
+
+  color-scheme: light;
+}
+
+html.dark-mode {
+  --bg-color: #05080a;
+  --bg-elev: #0a1014;
+  --card-bg: #0b1216;
+  --card-bg-2: #0f181d;
+  --code-bg: #04070a;
+  --hover-bg: #12211a;
+
+  --text-color: #cfdcd4;
+  --text-muted: #7f938a;
+  --heading-color: #e8fff0;
+
+  --neon: #39ff14;
+  --neon-soft: #8dff73;
+  --neon-glow: rgba(57, 255, 20, .45);
+  --neon-faint: rgba(57, 255, 20, .08);
+  --cyan: #00e5ff;
+  --cyan-glow: rgba(0, 229, 255, .45);
+  --magenta: #ff2bd6;
+
+  --accent: var(--neon);
+  --accent-contrast: #021000;
+  --link-color: var(--cyan);
+
+  --border-color: rgba(57, 255, 20, .16);
+  --border-strong: rgba(57, 255, 20, .38);
+  --navbar-bg: rgba(5, 8, 10, .82);
+  --footer-bg: #030506;
+  --sidebar-bg: #070b0d;
+
+  color-scheme: dark;
+}
+
+/* Custom Elements sind standardmäßig inline */
+code-file,
+ascii-term {
+  display: block;
+}
+
+theme-toggle {
+  display: inline-flex;
+}

@@ -1,0 +1,14 @@
+{{- /*
+  Setzt die Dark-Mode-Klasse, bevor CSS geladen wird (kein helles Aufblitzen).
+  Muss als erstes im <head> stehen und bleibt deshalb inline.
+  Schlüssel und Klasse müssen zu assets/ts/lib/theme.ts passen.
+*/ -}}
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('hackwiki-theme');
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.classList.add('dark-mode');
+    } catch (e) {}
+  })();
+</script>

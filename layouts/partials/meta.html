@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $description := .Params.summary | default site.Params.homepage.subtitle -}}
+{{- with $description }}
+<meta name="description" content="{{ . | plainify }}">
+{{- end }}
+
+{{- if .IsPage }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Params.summary | default "" | plainify }}">
+
+{{- $image := "" -}}
+{{- with .Params.summaryImage -}}
+  {{- $image = $.Resources.GetMatch . -}}
+{{- end -}}
+{{- if not $image -}}
+  {{- $image = resources.Get site.Params.summary.defaultImage -}}
+{{- end -}}
+{{- with $image }}
+  {{- $image = .Resize "600x" }}
+  {{- if $.Params.keepImageRatio }}
+<meta property="og:image:width" content="{{ $image.Width }}">
+<meta property="og:image:height" content="{{ $image.Height }}">
+  {{- else }}
+<meta property="og:image:width" content="375">
+<meta property="og:image:height" content="250">
+  {{- end }}
+<meta property="og:image" content="{{ $image.Permalink }}">
+{{- end }}
+{{- end }}
