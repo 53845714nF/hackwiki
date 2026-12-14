@@ -14,7 +14,7 @@ Die Hauptthemen sind: HomeLab, IT-Sicherheit, Open Source und Programmierung.
 Wenn du etwas zu einem Thema hinzufügen oder korrigieren möchtest, erstelle gerne einen Pull Request.
 Du kannst auch gerne deinen eigenen Beitrag schreiben.
 Wenn du eine Frage oder einen Hinweis hast, kannst du auch gerne ein Issue erstellen.
-Die Website wurde mit Hugo gebaut und verwendet das Theme [hugo-refresh](https://github.com/PippoRJ/hugo-refresh).
+Die Website wird mit Hugo gebaut, mit eigenen Templates, normalem CSS und TypeScript-Web-Components (ohne Theme, ohne npm).
 
 ## 📋 Voraussetzungen
 Du benötigst Hugo, um die Website zu bauen.

@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $description := .Params.summary | default site.Params.homepage.subtitle -}}
+{{- $description := .RawSummary | default site.Params.homepage.subtitle -}}
 {{- with $description }}
 <meta name="description" content="{{ . | plainify }}">
 {{- end }}
@@ -9,7 +9,7 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{{ .Title }}">
-<meta property="og:description" content="{{ .Params.summary | default "" | plainify }}">
+<meta property="og:description" content="{{ .RawSummary | default "" | plainify }}">
 
 {{- $image := "" -}}
 {{- with .Params.summaryImage -}}

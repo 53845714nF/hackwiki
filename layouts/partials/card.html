@@ -16,7 +16,7 @@
     {{- end }}
     <h2 class="post-card__title">{{ .Title }}</h2>
   </a>
-  <p class="post-card__summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Plain | truncate 200 }}{{ end }}</p>
+  <p class="post-card__summary">{{ with .RawSummary }}{{ . }}{{ else }}{{ .Plain | truncate 200 }}{{ end }}</p>
   <a class="btn post-card__more" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ i18n "readMore" }}</a>
 </article>
 {{- end -}}
