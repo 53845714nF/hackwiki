@@ -5,7 +5,7 @@
     {{- with .Params.subtitle }}<p class="page-subtitle">{{ . }}</p>{{ end }}
   </header>
   <div class="page__body prose">
-    {{ .Content }}
+    {{ partial "content.html" . }}
   </div>
   {{- if not .Params.hideLastModified }}
   <footer class="page__meta">
