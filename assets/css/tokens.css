@@ -21,7 +21,7 @@
   /* Akzent */
   --accent: #6495ed;
   --accent-contrast: #fff;
-  --link-color: var(--accent);
+  --link-color: #3273dc;
 
   /* Linien */
   --border-color: #dbe1ea;
@@ -105,6 +105,8 @@ html.dark-mode {
 }
 
 /* Custom Elements sind standardmäßig inline */
+code-block,
+code-tabs,
 code-file,
 ascii-term,
 tag-drawer {

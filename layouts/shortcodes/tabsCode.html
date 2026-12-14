@@ -1,0 +1,37 @@
+{{- /*
+  Mehrere Code-Dateien als Tabs (bis zu 6).
+  {{< tabsCode file1="/content/…/a.py" language1="python" title1="Python" icon1="python"
+               file2="…" language2="…" title2="…" icon2="…" >}}
+  Pro Tab: fileN (Pflicht), languageN, titleN, iconN.
+  Ohne JavaScript werden alle Dateien untereinander angezeigt.
+*/ -}}
+{{- $sc := . -}}
+{{- $base := printf "tabs-%d" .Ordinal -}}
+{{- $tabs := slice -}}
+{{- range $i := seq 6 -}}
+  {{- with $sc.Get (printf "file%d" $i) -}}
+    {{- $tabs = $tabs | append (dict
+        "content" (readFile .)
+        "title" ($sc.Get (printf "title%d" $i))
+        "lang" ($sc.Get (printf "language%d" $i))
+        "icon" ($sc.Get (printf "icon%d" $i))
+      ) -}}
+  {{- end -}}
+{{- end -}}
+<code-tabs class="code-tabs">
+  <div class="code-tabs__list" role="tablist">
+    {{- range $i, $t := $tabs }}
+    <button type="button" class="code-tabs__tab" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+      {{- partial "code-icon.html" $t.icon }}<span>{{ $t.title }}</span>
+    </button>
+    {{- end }}
+  </div>
+  {{- range $i, $t := $tabs }}
+  <div class="code-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+    <code-block class="code-block">
+      {{- partial "copy-button.html" $sc.Page }}
+      <pre><code class="code-highlight{{ with $t.lang }} language-{{ lower . }}{{ end }}">{{ $t.content }}</code></pre>
+    </code-block>
+  </div>
+  {{- end }}
+</code-tabs>

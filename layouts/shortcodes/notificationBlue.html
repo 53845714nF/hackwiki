@@ -1,0 +1,7 @@
+{{- /*
+  Hinweisbox. Inhalt ist Markdown.
+  {{< notificationBlue >}} Text {{< /notificationBlue >}}
+*/ -}}
+<aside class="callout callout--info">
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</aside>

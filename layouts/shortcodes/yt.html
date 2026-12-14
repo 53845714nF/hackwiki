@@ -1,0 +1,15 @@
+{{- /*
+  YouTube-Video, datensparsam über youtube-nocookie.com und erst beim Scrollen geladen.
+  {{< yt VIDEO_ID [START_SEKUNDE] >}}
+*/ -}}
+{{- $id := .Get 0 -}}
+{{- $start := .Get 1 -}}
+{{- $de := eq .Page.Language.Lang "de" -}}
+<span class="video">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}{{ with $start }}?start={{ . }}{{ end }}"
+          title="{{ if $de }}YouTube-Video{{ else }}YouTube video{{ end }}"
+          loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+</span>

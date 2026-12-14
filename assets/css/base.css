@@ -3,7 +3,56 @@
    Werte kommen aus tokens.css.
    ========================================================================== */
 
+/* Kleiner Reset (ersetzt Bulmas minireset/generic) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, blockquote, figure, pre, hr {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--mono);
+}
+
+strong {
+  font-weight: 700;
+}
+
 html {
+  font-size: 16px;
+  line-height: 1.5;
+  min-width: 300px;
+  overflow-y: scroll;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   -webkit-text-size-adjust: 100%;

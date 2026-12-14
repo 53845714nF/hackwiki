@@ -1,0 +1,5 @@
+{{- /*
+  Code-Block, schmaler und zentriert.
+  {{< code [language="python"] [line-numbers="false"] [id="anker"] >}} … {{< /code >}}
+*/ -}}
+{{- partial "code-block.html" (dict "sc" . "inner" .Inner "narrow" true) -}}

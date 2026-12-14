@@ -1,0 +1,9 @@
+{{- /*
+  Kopier-Button für Code. Kontext: die Seite (für die Sprache).
+  Das Verhalten kommt aus der umgebenden Component (code-block, code-file).
+*/ -}}
+{{- $de := eq .Language.Lang "de" -}}
+<button type="button" class="code-copy" data-copied="{{ if $de }}Kopiert!{{ else }}Copied!{{ end }}" title="{{ if $de }}Code kopieren{{ else }}Copy code{{ end }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+  <span>{{ if $de }}Kopieren{{ else }}Copy{{ end }}</span>
+</button>

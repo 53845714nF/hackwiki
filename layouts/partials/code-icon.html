@@ -1,0 +1,14 @@
+{{- /*
+  Sprach-Logo für Code-Tabs (codeFile, tabsCode).
+  Aufruf: {{ partial "code-icon.html" "python" }}
+  Devicon-Schriftart bis Schritt 5, yml als eigenes SVG (fehlte im Theme).
+*/ -}}
+{{- $name := lower (. | default "") -}}
+{{- $devicon := dict "python" "devicon-python-plain" "c" "devicon-c-plain" "java" "devicon-java-plain" -}}
+{{- with index $devicon $name -}}
+<i class="code-icon {{ . }}" aria-hidden="true"></i>
+{{- else -}}
+  {{- if in (slice "yml" "yaml") $name -}}
+<svg class="code-icon svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.5 12 1.5 2 1.5-2"/><path d="M10 14v3"/><path d="M13 17v-5l1.5 2 1.5-2v5"/></svg>
+  {{- end -}}
+{{- end -}}

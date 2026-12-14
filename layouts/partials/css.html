@@ -1,23 +1,13 @@
 {{- /*
   Stylesheets.
-  1. Übergang: Bulma/Fresh, Highlight-Theme, Icons und darkmode.css stylen nur noch
-     den Artikelinhalt (.content) und die Theme-Shortcodes. Fällt mit Schritt 4/5 weg.
-  2. Eigenes CSS aus assets/css/, als ein Bundle. Kommt zuletzt und gewinnt bei Gleichstand.
+  1. Übergang bis Schritt 5: highlight.js-Theme (Monokai) und Devicon (Logos in Code-Tabs).
+  2. Eigenes CSS aus assets/css/ als ein Bundle.
 */ -}}
 <link href="/fonts/IBM_plex/IBM_Plex.css" rel="stylesheet">
 <link href="/fonts/Inter/Inter.css" rel="stylesheet">
 
-{{- $legacy := slice
-  (resources.Get "style.sass" | resources.ExecuteAsTemplate "style.scss" . | css.Sass (dict "targetPath" "css/style.css" "outputStyle" "compressed"))
-  (resources.Get "css/monokai-sublime.9.15.8.min.css")
-  (resources.Get "css/all.min.css")
-  (resources.Get "css/refresh.css")
-  (resources.Get "css/devicon.min.css")
-  (resources.Get "css/darkmode.css")
-  (resources.Get "css/shortcodes.css")
--}}
-{{- range $legacy }}
-  {{- with . | minify | fingerprint }}
+{{- range slice "css/monokai-sublime.9.15.8.min.css" "css/devicon.min.css" }}
+  {{- with resources.Get . | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{- end }}
 {{- end }}
@@ -26,6 +16,8 @@
   (resources.Get "css/tokens.css")
   (resources.Get "css/base.css")
   (resources.Get "css/layout.css")
+  (resources.Get "css/prose.css")
+  (resources.Get "css/shortcodes.css")
   | resources.Concat "css/site.css" | minify | fingerprint
 }}
 <link rel="stylesheet" href="{{ $site.RelPermalink }}" integrity="{{ $site.Data.Integrity }}">

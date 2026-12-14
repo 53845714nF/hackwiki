@@ -1,4 +1,4 @@
-import { copyWithFeedback } from '../lib/clipboard';
+import { copyCode } from '../lib/code';
 
 /**
  * <code-file class="code-file" [open]>  (Markup: layouts/shortcodes/codeFile.html)
@@ -55,16 +55,6 @@ export class CodeFile extends HTMLElement {
   }
 
   #copy(btn: HTMLButtonElement): void {
-    const code = this.querySelector('pre code');
-    const label = btn.querySelector<HTMLElement>('span');
-    if (!code || !label) return;
-    copyWithFeedback(codeText(code), label, btn.dataset.copied ?? 'Copied!');
+    copyCode(this, btn);
   }
-}
-
-/** Text eines Code-Blocks, ohne die Spalte von highlightjs-line-numbers. */
-export function codeText(code: Element): string {
-  const rows = code.querySelectorAll<HTMLElement>('.hljs-ln-code');
-  if (rows.length === 0) return (code as HTMLElement).innerText;
-  return Array.from(rows, (r) => r.innerText.replace(/\n$/, '')).join('\n');
 }

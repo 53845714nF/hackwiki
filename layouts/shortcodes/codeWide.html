@@ -1,0 +1,5 @@
+{{- /*
+  Code-Block über die volle Breite.
+  {{< codeWide [language="bash"] [line-numbers="false"] [id="anker"] >}} … {{< /codeWide >}}
+*/ -}}
+{{- partial "code-block.html" (dict "sc" . "inner" .Inner "narrow" false) -}}
