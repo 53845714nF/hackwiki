@@ -29,7 +29,8 @@
 {{- $lines   := split $art "\n" -}}
 
 
-<figure class="ascii-term c-{{ $color }} fx-{{ $effect }}" data-fit="{{ $fit }}" role="img" aria-label="{{ $caption | default $title }}">
+<ascii-term{{ if $fit }} fit{{ end }}>
+<figure class="ascii-term c-{{ $color }} fx-{{ $effect }}" role="img" aria-label="{{ $caption | default $title }}">
   {{- if $bar }}
   <div class="ascii-term__bar">
     <span class="ascii-term__dot"></span><span class="ascii-term__dot"></span><span class="ascii-term__dot"></span>
@@ -49,3 +50,4 @@
   <figcaption class="ascii-term__caption">{{ . }}</figcaption>
   {{- end }}
 </figure>
+</ascii-term>

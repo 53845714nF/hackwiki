@@ -207,6 +207,10 @@ html.dark-mode .content a.code-file__btn:hover {
 .code-file__body { display: none; }
 .code-file.is-open .code-file__body { display: block; }
 .code-file.is-open .code-file__meta { display: none; }
+/* Ohne JavaScript: Code direkt zeigen, Buttons ausblenden */
+code-file:not(:defined) .code-file__body { display: block; }
+code-file:not(:defined) .code-file__actions,
+code-file:not(:defined) .code-file__meta { display: none; }
 html.dark-mode .code-file__meta {
   border-color: var(--border-strong);
   color: var(--text-muted);

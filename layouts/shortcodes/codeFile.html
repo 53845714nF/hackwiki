@@ -43,7 +43,7 @@
 
 
 
-<div class="container code-file{{ if $open }} is-open{{ end }}">
+<code-file class="container code-file{{ if $open }} is-open{{ end }}"{{ if $open }} open{{ end }}>
 <div class="tabs is-medium is-marginless"> <!-- is-boxed is-toggle -->
     <ul class="is-marginless">
       <li class="is-active" data-target="{{ $id }}">
@@ -82,4 +82,4 @@
         {{- end -}}
       </pre>
     </div>
-</div>
+</code-file>

@@ -2,7 +2,6 @@
 {{- $js2 := resources.Get "js/feather.4.22.0.js" -}}
 {{- $js3 := resources.Get "js/modernizr-3.6.0.js" -}}
 {{- $js4 := resources.Get "js/refresh.js" -}}
-{{- $js5 := resources.Get "js/darkmode.js" -}}
 
 {{- $js6 := resources.Get "js/mathjax/core.js" -}}
 {{- $js7 := resources.Get "js/mathjax/tex-base.js" -}}
@@ -18,7 +17,6 @@
     {{- $js2 = $js2 | resources.Minify -}}
     {{- $js3 = $js3 | resources.Minify -}}
     {{- $js4 = $js4 | resources.Minify -}}
-    {{- $js5 = $js5 | resources.Minify -}}
 
     {{- $js6 = $js6 | resources.Minify -}}
     {{- $js7 = $js7 | resources.Minify -}}
@@ -34,7 +32,6 @@
   {{- $js2 = $js2 | resources.Fingerprint -}}
   {{- $js3 = $js3 | resources.Fingerprint -}}
   {{- $js4 = $js4 | resources.Fingerprint -}}
-  {{- $js5 = $js5 | resources.Fingerprint -}}
 
   {{- $js6 = $js6 | resources.Fingerprint -}}
   {{- $js7 = $js7 | resources.Fingerprint -}}
@@ -51,13 +48,11 @@
   <script src="{{- $js2.Permalink | relURL -}}" integrity="{{- $js2.Data.Integrity -}}"></script>
   <script src="{{- $js3.Permalink | relURL -}}" integrity="{{- $js3.Data.Integrity -}}"></script>
   <script src="{{- $js4.Permalink | relURL -}}" integrity="{{- $js4.Data.Integrity -}}"></script>
-  <script src="{{- $js5.Permalink | relURL -}}" integrity="{{- $js5.Data.Integrity -}}"></script>
 {{- else -}}
   <script src="{{- $js1.Permalink | relURL -}}"></script>
   <script src="{{- $js2.Permalink | relURL -}}"></script>
   <script src="{{- $js3.Permalink | relURL -}}"></script>
   <script src="{{- $js4.Permalink | relURL -}}"></script>
-  <script src="{{- $js5.Permalink | relURL -}}"></script>
 {{- end -}}
 
 <script>
