@@ -12,7 +12,7 @@
 {{- $id       := printf "code-file-%d" .Ordinal -}}
 {{- $file     := .Get "file" -}}
 {{- $content  := readFile $file -}}
-{{- $language := lower (.Get "language" | default "") -}}
+{{- $language := .Get "language" -}}
 {{- $name     := path.Base $file -}}
 {{- $lines    := len (split (strings.TrimRight "\n" $content) "\n") -}}
 {{- $open     := eq (printf "%v" (.Get "open")) "true" -}}
@@ -52,6 +52,6 @@
     <span><strong>{{ $name }}</strong> · {{ $lines }} {{ if $de }}Zeilen{{ else }}lines{{ end }}</span>
   </div>
   <div id="{{ $id }}" class="code-file__body">
-    <pre><code class="code-highlight{{ with $language }} language-{{ . }}{{ end }}">{{ $content }}</code></pre>
+    {{- partial "highlight.html" (dict "code" $content "lang" $language) }}
   </div>
 </code-file>

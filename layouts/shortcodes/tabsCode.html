@@ -30,7 +30,7 @@
   <div class="code-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
     <code-block class="code-block">
       {{- partial "copy-button.html" $sc.Page }}
-      <pre><code class="code-highlight{{ with $t.lang }} language-{{ lower . }}{{ end }}">{{ $t.content }}</code></pre>
+      {{- partial "highlight.html" (dict "code" $t.content "lang" $t.lang) }}
     </code-block>
   </div>
   {{- end }}

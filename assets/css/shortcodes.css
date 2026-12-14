@@ -152,47 +152,60 @@ pre.ascii-art {
   width: min(100%, 66.6667%);
   margin-inline: auto;
 }
-.code-block pre {
-  overflow-x: auto;
+/* Chroma-Ausgabe: .highlight > pre.chroma > code > .line > (.ln) .cl
+   Hell: graue Fläche (.highlight) mit dunklem Code-Kasten (pre.chroma), wie früher. */
+.highlight {
   padding: var(--pre-pad-y) var(--pre-pad-x);
   background: #f5f5f5;
-  color: #4a4a4a;
   font-size: .875rem;
+}
+.code-tabs .highlight,
+.code-file__body .highlight {
+  background: transparent;
+}
+.highlight pre.chroma {
+  margin: 0;
+  overflow-x: auto;
+  padding: .5em 0;
+  border-radius: 4px;
+  background: var(--chroma-bg, #23241f);
+  color: #f8f8f2;
+  font-size: 1.1em;
+  line-height: 1.5;
   white-space: pre;
   word-wrap: normal;
-  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
 }
-.code-block pre code {
+.highlight pre.chroma code {
   display: block;
-  font-size: 1.1em;
-  border-radius: 4px;
+  min-width: max-content;
+  /* seitlicher Abstand hier statt am pre, damit die Sticky-Nummern bündig am Rand haften */
+  padding-inline: .5em;
+  font-size: inherit;
 }
-/* Zeilennummern (highlightjs-line-numbers) */
-.hljs-ln {
-  border-collapse: collapse;
+.chroma .line {
+  display: flex;
 }
-.hljs-ln {
-  width: auto;
-  margin: 0;
+/* Code-Ausschnitte sind oft unvollständig: Chromas Fehler-Markierung nicht anzeigen */
+.chroma .err {
+  color: inherit;
   background: none;
 }
-/* höhere Spezifität: das Plugin setzt per <style> .hljs-ln td { padding: 0 } */
-pre .hljs-ln td {
-  padding: .25em .25em .25em 0;
-  border: 0;
-}
-pre .hljs-ln td.hljs-ln-numbers {
-  padding-right: 13px;
+/* Zeilennummern: nicht markierbar, nicht kopierbar */
+.chroma .ln {
+  flex: none;
+  padding: .25em 13px .25em .25em;
   border-right: 1px solid #999;
   color: #999;
   text-align: right;
   user-select: none;
+  /* bleibt beim seitlichen Scrollen langer Zeilen stehen */
+  position: sticky;
+  left: 0;
+  background: var(--chroma-bg, #23241f);
 }
-pre .hljs-ln td.hljs-ln-code {
-  padding-left: 4px;
-}
-.nonumbers .hljs-ln-numbers {
-  display: none;
+.chroma .ln + .cl {
+  padding: .25em .25em .25em 4px;
 }
 @media (max-width: 768px) {
   .code-block {
@@ -261,27 +274,28 @@ html.dark-mode .code-copy:hover {
   box-shadow: 0 0 14px var(--neon-glow);
 }
 
-html.dark-mode .code-block pre {
+html.dark-mode .highlight {
   background: var(--code-bg);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  color: var(--text-color);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), 0 12px 32px -16px rgba(0, 0, 0, .9), 0 0 28px -14px var(--neon-glow);
 }
-html.dark-mode .code-block pre code,
-html.dark-mode .code-block .hljs {
+html.dark-mode .highlight pre.chroma {
   background: transparent;
 }
-html.dark-mode .prose .hljs-ln {
-  border: 0;
-  background: none;
-}
-html.dark-mode .prose .hljs-ln tr:hover td {
-  background: none;
-}
-html.dark-mode .hljs-ln td.hljs-ln-numbers {
+html.dark-mode .chroma .ln {
   border-right-color: var(--border-color);
+  background: var(--code-bg);
   color: rgba(127, 147, 138, .6);
+}
+html.dark-mode .code-tabs .highlight {
+  background: var(--code-bg);
+}
+html.dark-mode .code-file__body .highlight {
+  background: var(--code-bg);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: none;
 }
 
 /* ===== Tabs (tabsCode, Kopf von codeFile) ===== */
@@ -327,12 +341,17 @@ html.dark-mode .hljs-ln td.hljs-ln-numbers {
 .code-file .code-block {
   margin-bottom: 0;
 }
-.code-tabs .code-block pre,
-.code-file__body pre {
-  background: transparent;
-}
 .code-icon {
-  font-size: 1em;
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+.code-icon--line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 /* Ohne JavaScript: alle Dateien untereinander */
 code-tabs:not(:defined) [role="tabpanel"][hidden] {
@@ -431,16 +450,6 @@ html.dark-mode .prose a.code-file__btn:hover {
 .code-file__body { display: none; }
 .code-file.is-open .code-file__body { display: block; }
 .code-file.is-open .code-file__meta { display: none; }
-.code-file__body pre {
-  overflow-x: auto;
-  padding: 1.25rem 1.5rem;
-  font-size: .875rem;
-}
-.code-file__body pre code {
-  display: block;
-  font-size: 1.1em;
-  border-radius: 4px;
-}
 /* Ohne JavaScript: Code direkt zeigen, Buttons ausblenden */
 code-file:not(:defined) .code-file__body { display: block; }
 code-file:not(:defined) .code-file__actions,
@@ -451,13 +460,6 @@ html.dark-mode .code-file__meta {
   background: rgba(57, 255, 20, .03);
 }
 html.dark-mode .code-file__meta strong { color: var(--neon-soft); }
-html.dark-mode .code-file__body pre {
-  background: var(--code-bg);
-  border: 1px solid var(--border-color);
-  border-top: 0;
-  border-radius: 0 0 8px 8px;
-}
-html.dark-mode .code-file__body pre code { background: transparent; }
 @media screen and (max-width: 600px) {
   .code-file__btn span { display: none; }
 }

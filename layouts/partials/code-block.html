@@ -1,15 +1,14 @@
 {{- /*
   Gemeinsame Ausgabe für codeWide und code.
   Kontext: dict "sc" (Shortcode), "inner" (.Inner, muss im Shortcode selbst stehen) und "narrow" (bool).
-  Parameter des Shortcodes: language, line-numbers ("false" blendet sie aus), id.
+  Parameter des Shortcodes: language (sonst geraten), line-numbers ("false" blendet sie aus), id.
 */ -}}
 {{- $sc := .sc -}}
 {{- $lang := $sc.Get "language" -}}
 {{- $noNumbers := eq (printf "%v" ($sc.Get "line-numbers")) "false" -}}
 {{- $classes := slice "code-block" -}}
 {{- if .narrow }}{{ $classes = $classes | append "code-block--narrow" }}{{ end -}}
-{{- if $noNumbers }}{{ $classes = $classes | append "nonumbers" }}{{ end -}}
 <code-block class="{{ delimit $classes " " }}"{{ with $sc.Get "id" }} id="{{ . }}"{{ end }}>
   {{- partial "copy-button.html" $sc.Page }}
-  <pre><code class="code-highlight{{ with $lang }} language-{{ . }}{{ end }}">{{ trim .inner "\n" }}</code></pre>
+  {{- partial "highlight.html" (dict "code" .inner "lang" $lang "lineNos" (not $noNumbers)) }}
 </code-block>

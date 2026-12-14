@@ -1,10 +1,10 @@
 import { copyWithFeedback } from './clipboard';
 
-/** Text eines Code-Blocks, ohne die Spalte von highlightjs-line-numbers. */
+/** Text eines Code-Blocks ohne Chromas Zeilennummern (.ln). */
 export function codeText(code: Element): string {
-  const rows = code.querySelectorAll<HTMLElement>('.hljs-ln-code');
-  if (rows.length === 0) return (code as HTMLElement).innerText;
-  return Array.from(rows, (r) => r.innerText.replace(/\n$/, '')).join('\n');
+  const lines = code.querySelectorAll<HTMLElement>('.line .cl');
+  if (lines.length === 0) return code.textContent ?? '';
+  return Array.from(lines, (l) => l.textContent ?? '').join('').replace(/\n$/, '');
 }
 
 /** Kopiert den Code unter `root` und zeigt die Bestätigung im <span> des Buttons. */

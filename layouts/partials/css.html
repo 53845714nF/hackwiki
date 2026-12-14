@@ -1,22 +1,14 @@
-{{- /*
-  Stylesheets.
-  1. Übergang bis Schritt 5: highlight.js-Theme (Monokai) und Devicon (Logos in Code-Tabs).
-  2. Eigenes CSS aus assets/css/ als ein Bundle.
-*/ -}}
+{{- /* Stylesheets: Schriften und das eigene CSS aus assets/css/ als ein Bundle. */ -}}
 <link href="/fonts/IBM_plex/IBM_Plex.css" rel="stylesheet">
 <link href="/fonts/Inter/Inter.css" rel="stylesheet">
 
-{{- range slice "css/monokai-sublime.9.15.8.min.css" "css/devicon.min.css" }}
-  {{- with resources.Get . | minify | fingerprint }}
-<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
-  {{- end }}
-{{- end }}
 
 {{- $site := slice
   (resources.Get "css/tokens.css")
   (resources.Get "css/base.css")
   (resources.Get "css/layout.css")
   (resources.Get "css/prose.css")
+  (resources.Get "css/chroma.css")
   (resources.Get "css/shortcodes.css")
   | resources.Concat "css/site.css" | minify | fingerprint
 }}
