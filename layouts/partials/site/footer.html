@@ -1,0 +1,52 @@
+{{- $f := site.Params.footer -}}
+{{- $homePos := site.Params.homepage.linkPosition -}}
+<footer class="site-footer">
+  <div class="site-footer__inner wrap">
+    {{- with $f.logo }}{{ with resources.Get . }}
+    <div class="site-footer__logo">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+    </div>
+    {{- end }}{{ end }}
+
+    <section class="site-footer__col">
+      <h2>{{ i18n "website" }}</h2>
+      <ul>
+        {{- if in (slice "footer" "menu+footer") $homePos }}
+        <li><a href="{{ "/" | relLangURL }}">{{ partial "svg.html" "home" }}{{ site.Params.homepage.linkText | default (i18n "homepage") }}</a></li>
+        {{- end }}
+        {{- with site.GetPage "/credits" }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "svg.html" "heart" }}{{ i18n "credits" }}</a></li>
+        {{- end }}
+        {{- with site.GetPage "/tags" }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "svg.html" "tag" }}{{ i18n "allTags" }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+
+    {{- if or $f.linkedin $f.github $f.email }}
+    <section class="site-footer__col">
+      <h2>{{ i18n "contacts" }}</h2>
+      <ul>
+        {{- with $f.linkedin }}
+        <li><a href="https://www.linkedin.com/{{ .link }}" rel="me noopener" target="_blank">{{ partial "svg.html" "linkedin" }}{{ .title | default "LinkedIn" }}</a></li>
+        {{- end }}
+        {{- with $f.github }}
+        <li><a href="https://github.com/{{ .link }}" rel="me noopener" target="_blank">{{ partial "svg.html" "github" }}{{ .title | default "GitHub" }}</a></li>
+        {{- end }}
+        {{- with $f.email }}
+        <li><span>{{ partial "svg.html" "mail" }}{{ .title }}</span></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+
+    {{- with $f.copyright }}
+    <section class="site-footer__col">
+      <h2>{{ i18n "copyright" }}</h2>
+      <ul>
+        <li><span>{{ partial "svg.html" "copy" }}{{ . }}</span></li>
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+</footer>

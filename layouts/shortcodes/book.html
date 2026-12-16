@@ -1,0 +1,19 @@
+{{- /*
+  Buchempfehlung mit Cover. Inhalt ist Markdown.
+  {{< book title="…" authors="…" image="img/cover.jpg" size="300x" >}} Text {{< /book >}}
+  image: Teil des Dateinamens einer Bild-Ressource des Posts.
+*/ -}}
+{{- $cover := (.Page.Resources.ByType "image").GetMatch (printf "*%s*" (.Get "image")) -}}
+<div class="book">
+  {{- with $cover }}
+  {{- $img := .Resize ($.Get "size" | default "300x") }}
+  <img class="book__cover" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Get "title" }}">
+  {{- end }}
+  <div class="book__head">
+    <p class="book__title">{{ .Get "title" }}</p>
+    <p class="book__authors">{{ .Get "authors" }}</p>
+  </div>
+  <div class="book__text">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</div>

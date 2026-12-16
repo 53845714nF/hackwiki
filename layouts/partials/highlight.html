@@ -1,0 +1,14 @@
+{{- /*
+  Syntax-Highlighting mit Chroma beim Build (ersetzt highlight.js).
+  Aufruf: {{ partial "highlight.html" (dict "code" $code "lang" "python" "lineNos" true) }}
+  lang leer → Sprache wird geraten (code-lang.html).
+  Zeilennummern nur bei mehr als einer Zeile, wie früher bei highlightjs-line-numbers.
+*/ -}}
+{{- $code := strings.TrimRight "\n" (strings.TrimLeft "\n" .code) -}}
+{{- $alias := dict "yml" "yaml" "sh" "bash" "shell" "bash" -}}
+{{- $lang := lower (.lang | default "") -}}
+{{- $lang = index $alias $lang | default $lang -}}
+{{- if not $lang }}{{ $lang = partial "code-lang.html" $code }}{{ end -}}
+{{- $multi := gt (len (split $code "\n")) 1 -}}
+{{- $lineNos := and $multi (ne .lineNos false) -}}
+{{- transform.Highlight $code $lang (dict "lineNos" $lineNos "lineNumbersInTable" false "noClasses" false "tabWidth" 4) -}}

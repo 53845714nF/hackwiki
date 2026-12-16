@@ -1,0 +1,14 @@
+{{- /*
+  TypeScript-Bundle mit den Web Components (assets/ts/main.ts).
+  Hugo baut es mit dem eingebauten esbuild, ohne npm.
+  type="module" lädt automatisch verzögert (wie defer).
+*/ -}}
+{{- $opts := dict "targetPath" "js/main.js" "format" "esm" "target" "es2020" -}}
+{{- if hugo.IsProduction -}}
+  {{- $opts = merge $opts (dict "minify" true) -}}
+{{- else -}}
+  {{- $opts = merge $opts (dict "sourceMap" "inline") -}}
+{{- end -}}
+{{- with resources.Get "ts/main.ts" | js.Build $opts | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}

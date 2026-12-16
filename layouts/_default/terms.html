@@ -1,0 +1,16 @@
+{{- define "main" -}}
+{{- /* Alle Stichworte, jeweils mit ihren Artikeln */ -}}
+<h1 class="visually-hidden">{{ .Title }}</h1>
+{{- range .Data.Terms.Alphabetical }}
+<section class="page wrap" id="{{ .Page.Title | anchorize }}">
+  <header class="page__header">
+    <h2 class="page-title"><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></h2>
+  </header>
+  <div class="post-grid">
+    {{- range $i, $p := .Pages }}
+      {{- partial "card.html" (dict "page" $p "eager" (lt $i 3)) }}
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+{{- end -}}

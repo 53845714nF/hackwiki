@@ -1,0 +1,52 @@
+{{- /*
+  Errät die Sprache eines Code-Blocks ohne language-Parameter
+  (ersetzt die Auto-Erkennung von highlight.js; Chromas guessSyntax trifft hier kaum).
+  Aufruf: {{ $lang := partial "code-lang.html" $code }}  →  Chroma-Lexername oder "text"
+*/ -}}
+{{- $c := . -}}
+{{- /* erste Zeile, die kein Kommentar und nicht leer ist */ -}}
+{{- $first := strings.TrimSpace (index (findRE `(?m)^[ \t]*[^\s#].*$` $c 1 | append "") 0) -}}
+{{- $cmd := index (split $first " ") 0 -}}
+{{- $shell := slice
+  "sudo" "apt" "apt-get" "dpkg" "cd" "ls" "cat" "cp" "mv" "rm" "ln" "touch" "mkdir" "chmod" "chown"
+  "curl" "wget" "vim" "nano" "echo" "export" "source" "grep" "find" "sed" "awk" "tar" "dd" "git" "make"
+  "gcc" "g++" "python" "python3" "pip" "pip3" "ssh" "ssh-keygen" "scp" "systemctl" "journalctl"
+  "salt" "salt-call" "salt-key" "kubectl" "helm" "docker" "podman" "terraform" "cephadm" "ceph"
+  "pct" "qm" "adduser" "useradd" "usermod" "setcap" "lldpcli" "distrobuilder" "lxc" "incus"
+  "ip" "mount" "umount" "openssl" "gpg" "nmap" "nc" "tcpdump" "dmesg" "insmod" "modprobe" "vol" "vol.py"
+  "dfu-util" "screen" "minicom" "ufw" "iptables" "hugo" "npm" "npx" "go" "cargo" "meilisearch"
+  "lsmod" "lspci" "lsusb" "lsblk" "modinfo" "nvidia-smi" "zip" "unzip"
+-}}
+{{- $lang := "text" -}}
+{{- if findRE `^#!.*python` $c 1 -}}
+  {{- $lang = "python" -}}
+{{- else if findRE `^#!.*sh\b` $c 1 -}}
+  {{- $lang = "bash" -}}
+{{- else if findRE `(?m)^\s*#include\s*[<"]` $c 1 -}}
+  {{- $lang = "c" -}}
+{{- else if findRE `(?m)^\s*(public\s+|private\s+|abstract\s+)*(class|enum|interface)\s+\w+\s*\{` $c 1 -}}
+  {{- $lang = "java" -}}
+{{- else if findRE `(?m)^\s*\[(Unit|Service|Install|Container|Timer|Socket|Mount|Network|Volume)\]\s*$` $c 1 -}}
+  {{- $lang = "ini" -}}
+{{- else if findRE `(?m)^\s*(mov[bwlq]?|push[lq]?|pop[lq]?|call|ret|cmp[lq]?|jmp|jne|je|lea[lq]?|add[lq]?|sub[lq]?|neg[lq]?|int)\s+[%\w$\[-]` $c 1 -}}
+  {{- $lang = cond (findRE `%[re]?[a-d]x|%[re]?[sb]p|%[re]?[sd]i` $c 1 | len | lt 0) "gas" "nasm" -}}
+{{- else if findRE `(?m)^\s*(terraform|resource|provider|provisioner|connection|variable|output|module|data|locals)\s+("[^"]*"\s*)*\{\s*$` $c 1 -}}
+  {{- $lang = "hcl" -}}
+{{- else if findRE `^\$\w+\s*=` $first 1 -}}
+  {{- $lang = "powershell" -}}
+{{- else if findRE `^\w+(\.\w+)*\(.*\);\s*$` $first 1 -}}
+  {{- /* Funktionsaufruf mit Semikolon, z. B. Arduino: Serial.println("…"); */ -}}
+  {{- $lang = "cpp" -}}
+{{- else if findRE `^"[\w.-]+"\s*:` $first 1 -}}
+  {{- $lang = "json" -}}
+{{- else if findRE `(?m)^\$ ` $c 1 -}}
+  {{- $lang = "console" -}}
+{{- else if in $shell $cmd -}}
+  {{- $lang = "bash" -}}
+{{- else if or (hasPrefix (strings.TrimSpace $c) "---") (findRE `^[\w.-]+:\s*$` $first 1) -}}
+  {{- $lang = "yaml" -}}
+{{- else if hasPrefix (strings.TrimSpace $c) "#" -}}
+  {{- /* Konfigurationsdateien mit Kommentaren: Kommentare wenigstens absetzen */ -}}
+  {{- $lang = "bash" -}}
+{{- end -}}
+{{- return $lang -}}

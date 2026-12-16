@@ -1,0 +1,12 @@
+{{- define "main" -}}
+{{- $h := site.Params.homepage -}}
+<section class="landing wrap">
+  <div class="landing__text">
+    <h1 class="landing__title">{{ $h.title }}</h1>
+    {{- with $h.subtitle }}<p class="landing__subtitle">{{ . }}</p>{{ end }}
+  </div>
+  {{- with resources.Get $h.image }}
+  <img class="landing__image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Hackwiki"{{ with $h.imageWidth }} style="--hero-image-width: {{ . }}"{{ end }}>
+  {{- end }}
+</section>
+{{- end -}}

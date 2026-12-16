@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+  <head>
+    {{- partial "head/theme-init.html" . }}
+    {{- partial "meta.html" . }}
+    <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ site.Title }} - {{ .Title }}{{ end }}{{ end }}</title>
+    {{- with resources.Get site.Params.favicon }}
+    <link rel="icon" href="{{ .RelPermalink }}">
+    {{- end }}
+    {{- partial "css.html" . }}
+    {{- partial "head/scripts.html" . }}
+    {{- partial "custom_head.html" . }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ if eq site.Language.Lang "de" }}Zum Inhalt springen{{ else }}Skip to content{{ end }}</a>
+    {{- partial "site/header.html" . }}
+    <main id="main" class="site-main" tabindex="-1">
+      {{- block "main" . }}{{ end }}
+    </main>
+    {{- partial "site/footer.html" . }}
+    {{- partial "site/tag-drawer.html" . }}
+    {{- partial "site/bottom-nav.html" . }}
+    <back-to-top>
+      <a class="back-to-top" href="#" aria-label="{{ if eq site.Language.Lang "de" }}Nach oben{{ else }}Back to top{{ end }}">{{ partial "svg.html" "up" }}</a>
+    </back-to-top>
+  </body>
+</html>

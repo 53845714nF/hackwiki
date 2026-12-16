@@ -1,0 +1,37 @@
+{{- /* Kopfleiste: Stichworte-Schublade links, Navigation, Theme-Schalter und Sprachwahl rechts */ -}}
+{{- $page := . -}}
+{{- $homeText := site.Params.homepage.linkText | default (i18n "homepage") -}}
+{{- $homePos := site.Params.homepage.linkPosition -}}
+<header class="site-header">
+  <div class="site-header__inner wrap">
+    {{- with site.GetPage "/tags" }}
+    <a class="site-header__tags" href="{{ .RelPermalink }}" data-drawer="tag-drawer" aria-controls="tag-drawer" aria-expanded="false">
+      {{- partial "svg.html" "tags" -}}
+      <span>{{ i18n "tags" }}</span>
+    </a>
+    {{- end }}
+
+    <div class="site-header__theme site-header__theme--mobile">
+      {{- partial "theme-toggle.html" . -}}
+    </div>
+
+    <nav class="site-nav" aria-label="{{ i18n "mainMenu" }}">
+      {{- partial "theme-toggle.html" . -}}
+      <ul class="site-nav__list">
+        {{- if in (slice "menu" "menu+footer") $homePos }}
+        <li><a class="site-nav__link" href="{{ "/" | relLangURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ partial "svg.html" "home" }}<span>{{ $homeText }}</span></a></li>
+        {{- end }}
+        {{- range where site.RegularPages "Params.showinmenu" true }}
+        <li><a class="site-nav__link" href="{{ .RelPermalink }}"{{ if eq . $page }} aria-current="page"{{ end }}>{{ partial "svg.html" "user" }}<span>{{ .Title }}</span></a></li>
+        {{- end }}
+        {{- range site.Sections }}
+          {{- if ne .Params.showinmenu false }}
+          {{- $active := or (eq . $page) ($page.IsDescendant .) }}
+        <li><a class="site-nav__link" href="{{ .RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ partial "svg.html" "book" }}<span>{{ .Title }}</span></a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+      {{- partial "site/lang-switch.html" . -}}
+    </nav>
+  </div>
+</header>

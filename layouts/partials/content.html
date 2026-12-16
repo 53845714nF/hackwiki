@@ -1,0 +1,33 @@
+{{- /*
+  Seiteninhalt mit Korrektur für Block-Shortcodes ohne Leerzeile davor oder danach:
+
+    Beispiel:
+    {{< codeFile … >}}
+    Weiter im Text …
+
+  Markdown setzt dann Text und Shortcode in einen Absatz: <p>Beispiel: <code-file>…</code-file> Weiter…</p>.
+  Ein <p> darf aber keine <div>/<pre> enthalten; der Browser schließt es beim ersten <div>
+  und reißt dabei das Custom Element auseinander (Buttons und Code landen getrennt).
+  Hier bekommt der Text davor, dazwischen und danach jeweils einen eigenen Absatz.
+
+  Aufruf: {{ partial "content.html" . }}
+*/ -}}
+{{- $html := string .Content -}}
+{{- $el := `code-file|code-block|code-tabs` -}}
+{{- /* Inline-Inhalt eines Absatzes: Text und Inline-Tags, aber kein Absatz- oder Code-Element */ -}}
+{{- $tag := `<(?:/?(?:a|strong|em|b|i|code|span|br|sup|sub|del|kbd)\b[^>]*)>` -}}
+{{- $inline := printf `(?:[^<]|%s)` $tag -}}
+{{- /* mindestens ein sichtbares Zeichen, ohne über Block-Tags wie </p> hinwegzugehen */ -}}
+{{- $solid := printf `(?:[^\s<]|%s)` $tag -}}
+
+{{- /* 1. Absatz beginnt mit dem Element: <p><code-block → <code-block */ -}}
+{{- $html = replaceRE (printf `<p>\s*(<(?:%s)\b)` $el) "$1" $html -}}
+{{- /* 2. Text davor: <p>Text\n<code-block → <p>Text</p>\n<code-block */ -}}
+{{- $html = replaceRE (printf `(?s)(<p>%s*?%s%s*?)\s*(<(?:%s)\b)` $inline $solid $inline $el) "$1</p>\n$2" $html -}}
+{{- /* 3. Absatz endet mit dem Element: </code-block></p> → </code-block> */ -}}
+{{- $html = replaceRE (printf `(</(?:%s)>)\s*</p>` $el) "$1" $html -}}
+{{- /* 4. Text danach: </code-block>\nText</p> → </code-block>\n<p>Text</p> */ -}}
+{{- $html = replaceRE (printf `(?s)(</(?:%s)>)\s*(%s*?%s%s*?)\s*</p>` $el $inline $solid $inline) "$1\n<p>$2</p>" $html -}}
+{{- /* 5. Text zwischen zwei Elementen im selben Absatz */ -}}
+{{- $html = replaceRE (printf `(?s)(</(?:%s)>)\s*(%s*?%s%s*?)\s*(<(?:%s)\b)` $el $inline $solid $inline $el) "$1\n<p>$2</p>\n$3" $html -}}
+{{- $html | safeHTML -}}
