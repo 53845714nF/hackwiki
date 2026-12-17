@@ -6,118 +6,138 @@ hideLastModified: true
 showInMenu: true
 ---
 
-Hallo, ich bin Sebastian, Informatiker mit einem abgeschlossenen Bachelor-Studium in Informatik
-sowie einer Berufsausbildung als Fachinformatiker für Systemintegration.
-Derzeit mache ich mein Masterstudium in Informatik.
+Hallo, ich bin Sebastian – Informatiker mit einem Masterabschluss in Informatik
+und einer Ausbildung zum Fachinformatiker für Systemintegration.
+Meine Schwerpunkteliegt liegt auf DevOps bzw. DevSecOps und IT-Sicherheit, zudem habe ich ein fabel für klasische Linux-Administration.
 
-### Mein Masterstudium
 
-Mein Masterstudium absolviere ich derzeit, ebenso wie meinen Bachelor, an der [Hochschule Brandenburg](https://www.th-brandenburg.de/startseite/)
+### Masterstudium
 
-##### Projekte während meines Masterstudiums:
-- Full-Stack-Webanwendung EventTom (1. Semester): [EventTom](https://github.com/53845714nF/EventTom) ist eine Webanwendung zur Verwaltung und zum Verkauf von Tickets für Events.
-Sie entstand im Rahmen des Moduls Softwarearchitektur und Qualitätssicherung und wurde mit **FastAPI** und **Vue** entwickelt.
-- Bereitstellung von EventTom (1. Semester): Im Modul Cloud Computing – Entwicklung und Betrieb wurde die Bereitstellung von EventTom mithilfe von **Terraform** und **GitHub Actions** auf **AWS** automatisiert.
-- Clusterbildung von Malware (2. Semester): Ein Verfahren wurde untersucht, das Malware-Familien in Cluster einordnet. Der Opcode der Malware wurde mithilfe eines Embedding-Sprachmodells in Vektoren überführt und in einer Vektordatenbank (**Weaviate**) gespeichert. Auf dieser Datengrundlage ließen sich einfache Cluster bilden. [Malwareuniverse](https://www.malwareuniverse.org/)
-- Entwicklung eines Sprachbots (2. Semester): Mithilfe des Microsoft Botbuilder Framework wurde ein Bot entwickelt, der auf Sprache und Text reagieren kann. Dieser wurde auf **Azure** betrieben.
+Mein Masterstudium habe ich, wie zuvor schon meinen Bachelor, an der [Technischen Hochschule Brandenburg](https://www.th-brandenburg.de/startseite/) abgeschlossen.
+Als Vertiefungsrichtung habe ich **Security and Forensics** gewählt.
 
-##### Forensik
-Im Modul IT- und Medienforensik habe ich forensische Untersuchungsmethoden erlernt.
-Ein Schwerpunkt lag auf der Netzwerkanalyse mit **Wireshark**.
-Darüber hinaus wurden Speichermedienanalysen mit **Autopsy** und **Volatility** durchgeführt.
-Abschließend gab es eine Einführung in das **Reverse Engineering**.
+##### Projekte
+
+- **EventTom – Full-Stack-Webanwendung** (1. Semester): [EventTom](https://github.com/53845714nF/EventTom) ist eine Webanwendung zur Verwaltung und zum Verkauf von Veranstaltungstickets.
+  Sie entstand im Modul „Softwarearchitektur und Qualitätssicherung“ und wurde mit **FastAPI** und **Vue** umgesetzt.
+- **Automatisierte Bereitstellung von EventTom** (1. Semester): Im Modul „Cloud Computing – Entwicklung und Betrieb“ wurde das Deployment von EventTom mit **Terraform** und **GitHub Actions** auf **AWS** automatisiert.
+- **Clusterbildung von Malware** (2. und 3. Semester): Untersuchung eines Verfahrens, das Malware in Familien gruppiert.
+  Dazu wurde der Opcode der Samples mit einem Embedding-Sprachmodell in Vektoren überführt und in der Vektordatenbank **Weaviate** gespeichert, auf deren Grundlage sich Cluster bilden ließen. ([Malwareuniverse](https://www.malwareuniverse.org/))
+- **Sprachbot** (2. Semester): Entwicklung eines Bots mit dem **Microsoft Bot Framework**, der auf Sprach- und Texteingaben reagiert und auf **Azure** betrieben wurde.
+
+##### IT- und Medienforensik
+
+Im Modul IT- und Medienforensik habe ich forensische Untersuchungsmethoden kennengelernt.
+Schwerpunkte waren die Netzwerkanalyse mit **Wireshark** sowie die Analyse von Datenträgern und Arbeitsspeicher mit **Autopsy** und **Volatility**.
+Abgerundet wurde das Modul durch eine Einführung in das **Reverse Engineering**.
 
 ##### Mediensicherheit
-Im Rahmen der Veranstaltung Mediensicherheit habe ich verschiedene Verfahren zur Analyse und Absicherung digitaler Medien kennengelernt. Dazu gehörte das Auffinden von Steganografie in Bildern, die Implementierung und Erkennung von digitalen Wasserzeichen (Watermarking) sowie die Anwendung von Perceptual Hashing zur robusten Identifikation von Bildinhalten. Ergänzend wurden auch grundlegende Verfahren der Biometrie behandelt, insbesondere zur Authentifizierung anhand von physiologischen Merkmalen.
+
+Im Modul Mediensicherheit habe ich Verfahren zur Analyse und Absicherung digitaler Medien kennengelernt:
+das Aufspüren von Steganografie in Bildern, die Einbettung und Erkennung digitaler Wasserzeichen (Watermarking)
+sowie Perceptual Hashing zur robusten Wiedererkennung von Bildinhalten.
+Ergänzend wurden Grundlagen der Biometrie behandelt, insbesondere die Authentifizierung anhand physiologischer Merkmale.
 
 ##### Kryptographie und Netzwerksicherheit
-Fundierte Kenntnisse in klassischen und modernen kryptographischen Verfahren, darunter Block- und Stromchiffren, sichere Zufallszahlengenerierung sowie Public-Key-Kryptographie. Verständnis von Schlüsselaustausch, digitalen Signaturen und deren Einsatz zur Sicherstellung von Vertraulichkeit, Integrität und Authentizität in Netzwerken.
-Zusätzlich Einführung in Konzepte der Quantenkryptographie und quantensichere Verfahren. Eigenständiger Fachvortrag zu Command-and-Control-(C2-)Frameworks mit Fokus auf Kommunikationsstrukturen und Tarnmechanismen. [Folien](data/C2-Frameworks.pdf)
+
+In diesem Modul habe ich klassische und moderne kryptographische Verfahren vertieft – darunter Block- und Stromchiffren, sichere Zufallszahlenerzeugung und Public-Key-Kryptographie.
+Außerdem ging es um Schlüsselaustausch und digitale Signaturen und darum, wie sie Vertraulichkeit, Integrität und Authentizität in Netzwerken sicherstellen.
+Abgeschlossen wurde das Modul mit einer Einführung in Quantenkryptographie und Post-Quanten-Verfahren.
+Im Rahmen des Moduls habe ich einen Fachvortrag über Command-and-Control-Frameworks (C2) gehalten, mit Fokus auf deren Kommunikationsstrukturen und Tarnmechanismen. ([Folien](data/C2-Frameworks.pdf))
 
 ##### Forschung
-Zuarbeit für das folgende Paper: [Attributierung von Stego-Malware Vorfällen mittels Open Source Intelligence](https://doi.org/10.18420/sicherheit2026_11)
 
-### Mein Bachelorstudium
+Mitautor des Papers [„Attributierung von Stego-Malware Vorfällen mittels Open Source Intelligence“](https://doi.org/10.18420/sicherheit2026_11).
 
-Mein Bachelorstudium absolvierte ich an der [Hochschule Brandenburg](https://www.th-brandenburg.de/startseite/), hier erhielt ich fundierte Einblicke in verschiedene Kernbereiche der Informatik, darunter Logik, Algorithmen und Datenstrukturen, Datenbanken sowie Programmierung.
-Die Schwerpunkte lagen dabei auf den Programmiersprachen wie **Java**, **JavaScript**, **C** und **ARM Assembler**.
+### Bachelorstudium
 
-##### Projekte während meines Bachelorstudiums:
+Mein Bachelorstudium habe ich an der [Technischen Hochschule Brandenburg](https://www.th-brandenburg.de/startseite/) absolviert.
+Dort habe ich ein solides Fundament in den Kernbereichen der Informatik aufgebaut, darunter Logik, Algorithmen und Datenstrukturen, Datenbanken und Programmierung –
+vor allem in **Java**, **JavaScript**, **C** und **ARM-Assembler**.
 
-- Sicherheit von Passwörtern (1. Semester): In einem Projekt erarbeitete meine Gruppe eine [Präsentation](https://passwortunsicherheit.hackwiki.de/) zum Thema Passwortsicherheit.
-- TODO Web-App (2. Semester): Gemeinsam mit einem Kommilitonen entwickelte ich eine [TODO-Webanwendung](https://github.com/53845714nF/OSWC-Semesteraufgabe) als CGI-Script
-- Reverse Engineering (3. Semester): Zusammen mit Kommilitonen analysierte ich die [Kommunikation eines KVM-Switches](https://github.com/53845714nF/Reverse_Engineering_KVM_Switch).
-- Format String Attacks (3. Semester): Im Fach "Grundlagen der Sicherheit" hielt ich einen [Vortrag](https://fsv.hackwiki.de) über Format-String-Angriffe.
-- Bilderverwaltungs-Webapp (3. Semester): Im Rahmen des Faches "Cloud Computing" erstellte ich eine [Webapp zur Bildverwaltung](https://github.com/53845714nF/dockerize_bottletube) auf **AWS** mit **Python**, **Boto3** und **Bottle**.
-- Cloud Computing mit Terraform (3. Semester):  Ich setzte auf **Terraform** im Fach "Cloud Computing", um meine [Aufgaben](https://github.com/53845714nF/Cloud_computing_basics) zu automatisieren.
-- Quiz Web-App (4. Semester): Entwicklung einer [Quiz-Webanwendung](https://github.com/53845714nF/TypeQuiz) mit **TypeScript** und **React** unter Verwendung von **Material-UI** und **Jest**.
-- 2D Space Shooter (4. Semester): Programmierung eines [2D-Space-Shooter-Spiels](https://github.com/53845714nF/excellent_space_shooter) in **Python** mithilfe der **Pygame** Bibliothek.
-- Bierdatenbank (4. Semester): Erstellung einer [Bierdatenbank](https://github.com/53845714nF/Best_Beers) mit **Django** und **Python**.
-- Bildersuchmaschine (4. Semester): Entwicklung einer Bildersuchmaschine mit der Vektordatenbank **Weaviate** und **Flask** in einem Gruppenprojekt.
-- Fiktiver Webshop (5. Semester): Entwicklung eines fiktiven Webshops mit **Spring** und **React** in einer weiteren Gruppenarbeit.
-- 2D Rätselspiel (5. Semester): Mit einem Kommilitonen entstand ein 2D-Top-Down-Rätselspiel mit der **Godot-Engine**.
-- Solaranlagen-Nutzungs-Webapp (5. Semester): In einem weiteren Gruppenprojekt entwickelten wir eine Webanwendung zur Optimierung der Nutzung von Solaranlagen unter Verwendung von **Flask**, **Golang**, **Keycloak**, **PVGIS** und **Next.js**.
+##### Projekte
 
-Viele dieser Projekte setzten auf **Docker** und **GitHub Actions** zur Automatisierung.
+- **Passwortsicherheit** (1. Semester): [Präsentation](https://passwortunsicherheit.hackwiki.de/) zum Thema Passwortsicherheit als Gruppenprojekt.
+- **Kanban Board Webanwendung** (2. Semester): Gemeinsam mit einem Kommilitonen entwickelte [Kanban Board Webanwendung](https://github.com/53845714nF/OSWC-Semesteraufgabe) als CGI-Skript.
+- **Reverse Engineering** (3. Semester): Analyse der [Kommunikation eines KVM-Switches](https://github.com/53845714nF/Reverse_Engineering_KVM_Switch) im Team.
+- **Format-String-Angriffe** (3. Semester): [Vortrag](https://fsv.hackwiki.de) über Format-String-Angriffe im Modul „Grundlagen der Sicherheit“.
+- **Bildverwaltung in der Cloud** (3. Semester): [Webanwendung zur Bildverwaltung](https://github.com/53845714nF/dockerize_bottletube) auf **AWS** mit **Python**, **Boto3** und **Bottle** im Modul „Cloud Computing“.
+- **Infrastructure as Code** (3. Semester): Automatisierung der [Übungsaufgaben](https://github.com/53845714nF/Cloud_computing_basics) im Modul „Cloud Computing“ mit **Terraform**.
+- **Quiz-Webanwendung** (4. Semester): [Quiz-App](https://github.com/53845714nF/TypeQuiz) mit **TypeScript** und **React**, **Material UI** und Tests mit **Jest**.
+- **2D-Space-Shooter** (4. Semester): [Spiel](https://github.com/53845714nF/excellent_space_shooter) in **Python** mit der Bibliothek **Pygame**.
+- **Bierdatenbank** (4. Semester): [Webanwendung](https://github.com/53845714nF/Best_Beers) mit **Python** und **Django**.
+- **Bildersuchmaschine** (4. Semester): Gruppenprojekt mit der Vektordatenbank **Weaviate** und **Flask**.
+- **Webshop** (5. Semester): Fiktiver Webshop mit **Spring** und **React** als Gruppenprojekt.
+- **2D-Rätselspiel** (5. Semester): Top-Down-Rätselspiel mit der **Godot Engine**, gemeinsam mit einem Kommilitonen.
+- **Optimierung von Solaranlagen** (5. Semester): Gruppenprojekt – eine Webanwendung zur optimalen Nutzung von Solaranlagen mit **Flask**, **Go**, **Keycloak**, **PVGIS** und **Next.js**.
 
+In vielen dieser Projekte kamen **Docker** und **GitHub Actions** zur Automatisierung zum Einsatz.
 
-##### Netzwerksicherheit:
-Im fünften Semester belegte ich das Wahlfach Netzwerksicherheit, in dem ich mich intensiv mit Netzwerkangriffen und -verteidigung auseinandersetzte.
-Zu den behandelten Angriffstechniken zählten unter anderem MAC-Flooding, MAC-Spoofing, ARP-Spoofing, DHCP-Starvation, DNS-Spoofing und Angriffe auf WiFi-Netzwerke.
-Zudem lernte ich die Einrichtung eines **RADIUS**-Servers, den Einsatz von **Firewalls** und das Log-Management mit **Loki** kennen.
-Ich konnte auch praktische Erfahrungen mit dem Intrusion-Detection-System (IDS) **Snort** und dem SIEM-System **Wazuh** sammeln.
+##### Netzwerksicherheit
 
-##### Praktikum:
-Mein Praktikum absolvierte ich bei [KDAB](https://www.kdab.com/), einem Unternehmen, das auf die Beratung und Entwicklung von **C++** und **Qt**-Anwendungen spezialisiert ist. Hier arbeitete ich an der Weiterentwicklung des GUI-Testframeworks [Spix](https://github.com/53845714nF/spix) und vertiefte mein Wissen im Bereich Software-Testing.
+Im fünften Semester habe ich das Wahlfach Netzwerksicherheit belegt und mich intensiv mit Angriffen auf Netzwerke und deren Abwehr beschäftigt.
+Behandelt wurden unter anderem MAC-Flooding, MAC-Spoofing, ARP-Spoofing, DHCP-Starvation, DNS-Spoofing und Angriffe auf WLANs.
+Auf der Verteidigungsseite habe ich einen **RADIUS**-Server eingerichtet, **Firewalls** konfiguriert und Logs mit **Loki** zentral verwaltet.
+Praktische Erfahrung habe ich außerdem mit dem Intrusion-Detection-System **Snort** und dem SIEM **Wazuh** gesammelt.
 
+##### Praktikum
 
-##### Bachelorarbeit: 
-In meiner Bachelorarbeit habe ich statische Schwachstellenscanner für OCI-basierte Containerimages anhand einer eigens entwickelten Webanwendung verglichen.
-Die [Anwendung](https://github.com/53845714nF/MarketMinder) bestand aus einem **Flask-Backend** (mit flask-restful, flask-sqlalchemy und flask-migrate) sowie einem **React-Frontend** in **TypeScript** (unter Verwendung von Material-UI und react-query). Anhand dieser Anwendung wurden die folgenden Scanner verglichen: 
-Trivy, Clair, Grype, Snyk, Threat Mapper, Veinmind-tools, OpenSCAP, Dagda, Docker Scout und Vesta.
-Die Ergebnisse der Scanner wurden dann mithilfe von **Python** und **Matplotlib** ausgewertet. ([Zum Code der Auswertung](https://github.com/53845714nF/analysis_market_minder)). Die Arbeit ist unter [https://doi.org/10.25933/opus4-3202](https://doi.org/10.25933/opus4-3202) verfügbar.
+Mein Praktikum habe ich bei [KDAB](https://www.kdab.com/) absolviert, einem auf **C++**- und **Qt**-Entwicklung spezialisierten Beratungsunternehmen.
+Dort habe ich an der Weiterentwicklung des GUI-Testframeworks [Spix](https://github.com/53845714nF/spix) mitgearbeitet und meine Kenntnisse im Software-Testing vertieft.
 
-### Meine Ausbildung
-Meine Ausbildung zum Fachinformatiker für Systemintegration habe ich am [Max-Planck-Institut für Gravitationsphysik](https://www.aei.mpg.de/2772/de) absolviert, wo ich mich auf die Administration von Linux-Systemen spezialisiert habe.
+##### Bachelorarbeit
 
-Bereits in meiner ersten Woche baute ich ein [Arduino-Projekt](https://github.com/marcofischer/arduino-zabbix-agent) nach, das die Temperaturen eines Serverraums überwachte und die Daten an **Zabbix** (Monitoring System) übermittelte.
-Dieses Projekt wurde später von mir auf einer internen Fachkonferenz vorgestellt.
+In meiner Bachelorarbeit habe ich statische Schwachstellenscanner für OCI-Container-Images verglichen.
+Als Testobjekt diente eine eigens entwickelte [Webanwendung](https://github.com/53845714nF/MarketMinder) mit einem **Flask**-Backend (flask-restful, flask-sqlalchemy, flask-migrate)
+und einem **React**-Frontend in **TypeScript** (Material UI, react-query).
+Verglichen wurden Trivy, Clair, Grype, Snyk, ThreatMapper, Veinmind-tools, OpenSCAP, Dagda, Docker Scout und Vesta.
+Die Auswertung der Ergebnisse erfolgte mit **Python** und **Matplotlib** ([Code der Auswertung](https://github.com/53845714nF/analysis_market_minder)).
+Die Arbeit ist unter [doi.org/10.25933/opus4-3202](https://doi.org/10.25933/opus4-3202) veröffentlicht.
 
-Während meines ersten Ausbildungsjahres arbeitete ich an einem Azubi-Projekt zur Verfügbarkeit von Anwendungen.
-Dafür setzte ich **HAProxy** als Load Balancer ein, um die Last von Anfragen auf mehrere Webserver (**Apache**) zu verteilen.
-Zur Hochverfügbarkeit der **MySQL**-Datenbank verwendete ich **Corosync** und **Pacemaker**.
-Zudem beschäftigte ich mich mit der Bereitstellung von Speicher über das Netzwerk und verglich dafür **NFS**, **iSCSI** und **Fibre Channel**.
-Darüber hinaus setzte ich mich mit verschiedenen Dateisystemen auseinander, darunter **ZFS**, **Btrfs** und **Bcachefs**.
+### Ausbildung
 
-Im zweiten Ausbildungsjahr hielt ich meinen ersten Lightning Talk über **Bcachefs**, woraus zufällig mein erstes [Podcast-Interview](https://www.radiotux.de/index.php?/archives/2019/09.html) bei RadioTux entstand.
-Zudem absolvierte ich Schulungen zu **Graylog**, einem Tool zur zentralisierten Log-Verwaltung, und **Bareos**, einer Open-Source-Backup-Lösung.
-Neben meinen administrativen Aufgaben erhielt ich einen Einblick in die Entwicklung von Webanwendungen mit **PHP** und dem Framework **Symfony**.
-Während meiner Berufsschulzeit erwarb ich außerdem Kenntnisse in **SQL** und **Java**.
+Meine Ausbildung zum Fachinformatiker für Systemintegration habe ich am [Max-Planck-Institut für Gravitationsphysik](https://www.aei.mpg.de/2772/de) absolviert, mit Schwerpunkt auf der Administration von Linux-Systemen.
 
-Zu meinen regelmäßigen Aufgaben gehörten unter anderem die Netzwerkverwaltung (**VLAN**, **LAG**), das **LDAP-** und **DNS-Management** sowie die Automatisierung kleiner Aufgaben mit **Bash-** und **Python-Skripten**.
+Gleich in der ersten Woche habe ich ein [Arduino-Projekt](https://github.com/marcofischer/arduino-zabbix-agent) nachgebaut, das die Temperatur im Serverraum misst und an das Monitoring-System **Zabbix** übermittelt.
+Das Projekt habe ich später in einer Postersession auf dem DV-Treffen der Max-Planck-Institute vorgestellt, einer internen IT-Fachkonferenz.
 
-Am Ende meines zweiten Ausbildungsjahres brachte ich mir **SaltStack** selbst bei, um Konfigurationen zentral zu verwalten.
-Die Versionierung der Salt States erfolgte mit **Git**, und ich implementierte eine CI-Pipeline in **GitLab**, um diese automatisiert zu testen und in einer Testumgebung auszuführen. Dabei kam ich erstmals mit **Docker** in Berührung.
+Im ersten Ausbildungsjahr habe ich in einem Azubi-Projekt die Hochverfügbarkeit von Anwendungen umgesetzt:
+**HAProxy** als Load Balancer verteilte die Anfragen auf mehrere **Apache**-Webserver, die **MySQL**-Datenbank wurde mit **Corosync** und **Pacemaker** hochverfügbar betrieben.
+Außerdem habe ich Netzwerkspeicher über **NFS**, **iSCSI** und **Fibre Channel** verglichen und mich mit den Dateisystemen **ZFS**, **Btrfs** und **Bcachefs** beschäftigt.
 
-Im dritten Jahr führte ich das Schwachstellenmanagement-Tool **Greenbone** ein und nutzte **Jira** für das Projektmanagement.
+Im zweiten Ausbildungsjahr habe ich auf dem DV-Treffen in Göttingen vor über 100 Zuhörern meinen ersten Lightning Talk über **Bcachefs** gehalten – daraus entstand mein erstes [Podcast-Interview](https://www.radiotux.de/index.php?/archives/2019/09.html) bei RadioTux.
+Zudem habe ich Schulungen zu **Graylog** (zentrales Log-Management) und **Bareos** (Open-Source-Backup) besucht.
+Neben der Administration habe ich Einblicke in die Webentwicklung mit **PHP** und **Symfony** bekommen; in der Berufsschule kamen **SQL** und **Java** hinzu.
 
-In meiner Abschlussarbeit befasste ich mich mit der Migration von **VMware** zu **Proxmox VE**.
+Zu meinen regelmäßigen Aufgaben gehörten die Netzwerkverwaltung (**VLAN**, **LAG**), die Pflege von **LDAP** und **DNS** sowie die Automatisierung wiederkehrender Aufgaben mit **Bash** und **Python**.
 
-### Meine Schulzeit
-Während meiner Schulzeit habe ich im Informatikunterricht einfache GUI-Anwendungen mit Hilfe von **Delphi** entwickelt.
+Gegen Ende des zweiten Jahres habe ich mir **SaltStack** selbst beigebracht, um Konfigurationen zentral zu verwalten.
+Die Salt States habe ich mit **Git** versioniert und eine CI-Pipeline in **GitLab** aufgebaut, die sie automatisiert testet und in einer Testumgebung ausrollt – dabei habe ich auch zum ersten Mal mit **Docker** gearbeitet.
 
-Zudem erstellte ich eine [Webseite einer fiktiven Webagentur](https://think.hackwiki.de/) unter Verwendung von **HTML**, **CSS** und **JavaScript** als Teil eines Wahlfachs zur Webseitenentwicklung.
+Im dritten Jahr habe ich das Schwachstellenmanagement-Tool **Greenbone** eingeführt und **Jira** für das Projektmanagement genutzt.
 
-### Meine privaten Projekte
-- [packer-proxmox-debian](https://github.com/53845714nF/packer-proxmox-debian) eine Packer-Config, die ein Debian-Template für Proxmox erstellt.
-- [Dinofind](https://github.com/53845714nF/dinofind) eine reverse Bildersuchmaschine.
-- [steganoai](https://steganoai.hackwiki.de/), eine Webseite zum Aufspüren von Steganografie in von ChatGPT erstellten Texten.
-- [hasura-jwt](https://github.com/53845714nF/hasura-jwt) ein Programm, das JWTs für Hasura ausstellt.
-- [time2boot](https://github.com/53845714nF/time2boot) ein Arduino-Projekt, das einen Computer zu einer bestimmten Zeit startet.
-- [vuln2pve](https://github.com/53845714nF/vuln2pve) ein Script, das VMs von Vulnhub auf Proxmox herunterlädt.
+Meine Abschlussarbeit behandelte die Migration von **VMware** zu **Proxmox VE**.
+
+### Schulzeit
+
+Mein Interesse an Informatik begann schon in der Schule: Im Informatikunterricht habe ich erste GUI-Anwendungen mit **Delphi** entwickelt.
+In einem Wahlfach zur Webentwicklung entstand außerdem die [Website einer fiktiven Webagentur](https://think.hackwiki.de/) mit **HTML**, **CSS** und **JavaScript**.
+
+### Private Projekte
+
+- [packer-proxmox-debian](https://github.com/53845714nF/packer-proxmox-debian) – Packer-Konfiguration, die ein Debian-Template für Proxmox erstellt.
+- [hasura-jwt](https://github.com/53845714nF/hasura-jwt) – Dienst, der JWTs für Hasura ausstellt.
+- [Dinofind](https://github.com/53845714nF/dinofind) – eine Reverse-Bildersuchmaschine.
+- [vuln2pve](https://github.com/53845714nF/vuln2pve) – Skript, das VMs von VulnHub auf Proxmox importiert.
+- [time2boot](https://github.com/53845714nF/time2boot) – Arduino-Projekt, das einen Computer zu einer festgelegten Zeit startet.
+- [steganoai](https://steganoai.hackwiki.de/) – Website zum Aufspüren von Steganografie in von ChatGPT erzeugten Texten.
 
 ### Privates
-- 👯 Ich treffe mich mit Freunden im [Chaostreff Potsdam](https://www.ccc-p.org/) 🚀 und in der [Brandenburger Linux User Group](https://www.bralug.de/) 🐧.
-- 📣 Ehrenamtlicher Pressesprecher der Bralug
-- ⚡ Fun fact: Ich liebe Schwimmen 🏊‍♂️.
-- 📝 Schreibe auf diesem Blog, wenn ich die Zeit finde.
+
+- 📣 Ehrenamtlicher Pressesprecher der [Brandenburger Linux User Group](https://www.bralug.de/) 🐧
+- 🧪 Seit über sechs Jahren betreibe ich mein eigenes Homelab auf Basis von Proxmox.
+- 👯 Gelegentlich bin ich im [Chaostreff Potsdam](https://www.ccc-p.org/) anzutreffen 🚀
+- 🏋️‍♂️ Ich gehe regelmäßig ins Fitnessstudio.
+- 🏊‍♂️ Und ich liebe Schwimmen.
+- 📝 Auf diesem Blog schreibe ich, wann immer ich Zeit finde.
+- 🧩 CTFs machen mir Spaß – ich würde gern öfter mitspielen.
