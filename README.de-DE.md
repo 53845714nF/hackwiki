@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="static/images/hackwiki_klein.png"  width="168" height="200">
+    <img src="assets/images/hackwiki_klein.png"  width="168" height="200">
 
 # 🧠 Hackwiki
 

@@ -8,6 +8,6 @@ summary: "Danksagung"
 
 Dieser Blog wurde mit [Hugo](https://gohugo.io/) erstellt.
 
-Als Theme wurde [hugo-refresh](https://github.com/PippoRJ/hugo-refresh) verwendet, es wurde von Roberto Jordaney erstellt.
+Ursprünglich nutzte der Blog das Theme [hugo-refresh](https://github.com/PippoRJ/hugo-refresh) von Roberto Jordaney. Inzwischen verwende ich ein eigenes Theme, das sich optisch daran anlehnt. Ich habe es mit Unterstützung von Claude (Anthropic) entwickelt, auf Basis von Web Components in TypeScript.
 
 Das Homepage-Bild wurde von Erik Kosmala erstellt. ([Eriks Instagram](https://www.instagram.com/ulrich62kuenstler/))
