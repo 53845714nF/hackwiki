@@ -3,7 +3,7 @@ title: "Proxmox 🗄️"
 date: 2022-02-16T16:51:35+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/proxmox.png"
+summaryImage: "img/proxmox.webp"
 keepImageRatio: true
 summary: "Ein Überblick zu Proxmox VE. Und der Einsatz im Privaten sowie im Geschäftlichen."
 showInMenu: false

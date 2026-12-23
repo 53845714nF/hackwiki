@@ -3,7 +3,7 @@ title: "Protection Goal 🔒"
 date: 2022-02-12T19:18:13+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/schutzziele.jpg"
+summaryImage: "img/schutzziele.webp"
 keepImageRatio: true
 summary: "A brief summary of IT protection goals."
 showInMenu: false

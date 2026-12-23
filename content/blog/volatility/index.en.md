@@ -3,7 +3,7 @@ title: "Volatility 📂"
 date: 2022-02-17T21:05:30+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/vol.png"
+summaryImage: "img/vol.webp"
 keepImageRatio: true
 summary: "Analyzing memory with Volatility"
 showInMenu: false

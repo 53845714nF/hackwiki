@@ -3,7 +3,7 @@ title: "Assembler ⚙️"
 date: 2022-02-19T12:40:27+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/assembler.png"
+summaryImage: "img/assembler.webp"
 keepImageRatio: true
 summary: "Notes from The Morpheus Assembler Tutorial. Describes the basic structure of an assembler program."
 showInMenu: false

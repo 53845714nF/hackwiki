@@ -3,7 +3,7 @@ title: "Salt-Automatisierung: ein Wintermärchen 🎅"
 date: 2026-12-13T11:28:31+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/salt_automation.jpg"
+summaryImage: "img/salt_automation.webp"
 keepImageRatio: true
 summary: "Verschlüsselte Pillars, Renovate, pre-commit und ein automatisches Deployment: So macht Saltstack mit LLM-Unterstützung richtig Spaß."
 showInMenu: false

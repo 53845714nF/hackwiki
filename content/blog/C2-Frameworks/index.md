@@ -3,7 +3,7 @@ title: "C2-Frameworks 👨‍🎤"
 date: 2026-01-12T15:45:49+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/C2-Frameworks.png"
+summaryImage: "img/C2-Frameworks.webp"
 keepImageRatio: true
 summary: "Die verborgene Infrastruktur moderner Cyber Operationen: Einblicke in C2-Frameworks."
 showInMenu: false

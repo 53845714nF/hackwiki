@@ -3,7 +3,7 @@ title: "Hacker 🧑‍💻"
 date: 2022-02-11T22:06:16+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/hacker.jpg"
+summaryImage: "img/hacker.webp"
 keepImageRatio: true
 summary: "In this post I would like to shed a little more light on the term hacker."
 showInMenu: false

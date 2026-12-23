@@ -3,7 +3,7 @@ title: "Attack Targets 🪓"
 date: 2022-02-13T00:32:18+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/angriffsziele.jpg"
+summaryImage: "img/angriffsziele.webp"
 keepImageRatio: true
 summary: "A brief overview of attack targets."
 showInMenu: false

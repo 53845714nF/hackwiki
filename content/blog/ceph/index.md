@@ -3,7 +3,7 @@ title: "Ceph für dummies"
 date: 2026-05-13T15:51:16+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/logo.jpg"
+summaryImage: "img/logo.webp"
 keepImageRatio: true
 summary: "Der Post zeigt meinen Weg zum ersten Ceph Cluster."
 showInMenu: false

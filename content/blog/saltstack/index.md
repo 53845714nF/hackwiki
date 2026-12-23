@@ -3,7 +3,7 @@ title: "Saltstack 🧂"
 date: 2024-09-27T21:22:04+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/logo.png"
+summaryImage: "img/logo.webp"
 keepImageRatio: true
 summary: "Ein kurzer Blick auf Salt, ein Konfigurationsmanagement-Tool."
 showInMenu: false

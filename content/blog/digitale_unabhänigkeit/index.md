@@ -3,7 +3,7 @@ title: "Digitale Unabhängigkeit"
 date: 2025-04-22T11:51:19+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/digitale_unabhänigkeit.png"
+summaryImage: "img/digitale_unabhänigkeit.webp"
 keepImageRatio: true
 summary: "Woher kommt meine Software? Wie unabhängig bin ich von ausländischen Unternehmen?"
 showInMenu: false

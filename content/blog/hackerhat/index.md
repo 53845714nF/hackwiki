@@ -3,7 +3,7 @@ title: "Hacker und ihre Hüte 🎩"
 date: 2022-02-13T13:57:51+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/hackerhat.png"
+summaryImage: "img/hackerhat.webp"
 keepImageRatio: true
 summary: "Hacker und ihre Hüte... ein kurzer Überblick"
 showInMenu: false

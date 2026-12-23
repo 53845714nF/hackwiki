@@ -3,7 +3,7 @@ title: "Graphics Card for Home Server"
 date: 2026-10-23T10:03:13+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/graphic_card.jpg"
+summaryImage: "img/graphic_card.webp"
 keepImageRatio: true
 summary: "How do you set up a graphics card in Proxmox?"
 showInMenu: false

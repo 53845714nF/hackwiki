@@ -3,7 +3,7 @@ title: "Einführung in Vektordatenbanken"
 date: 2026-05-06T14:52:01+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/Vektordatenbanken.png"
+summaryImage: "img/Vektordatenbanken.webp"
 keepImageRatio: true
 summary: "Rückblick: Mein Vortrag über Vektordatenbanken bei der Brandenburger Linux User Group."
 showInMenu: false

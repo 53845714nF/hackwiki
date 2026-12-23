@@ -3,7 +3,7 @@ title: "Lab Hardware 🧪"
 date: 2022-02-09T23:57:56+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/hardware.jpg"
+summaryImage: "img/hardware.webp"
 keepImageRatio: true
 summary: "The setup of my home lab. And what I paid attention to when creating it."
 showInMenu: false

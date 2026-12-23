@@ -3,7 +3,7 @@ title: "Clean Code 🧹"
 date: 2022-02-18T20:44:41+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/clean_code.png"
+summaryImage: "img/clean_code.webp"
 keepImageRatio: true
 summary: "Mitschriften The Morpheus Clean Code. Beschreibt die Regeln, um einen sauberen und strukturierten Code zu erzeugen."
 showInMenu: false

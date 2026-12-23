@@ -3,7 +3,7 @@ title: "Baut eure eigenen CI-Images 🏗️"
 date: 2026-12-23T14:36:40+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/ci-images.jpg"
+summaryImage: "img/ci-images.webp"
 keepImageRatio: true
 summary: "Wisst ihr, auf welchen Images eure Software gebaut wird? Ich wusste es nicht so genau und baue meine CI-Images jetzt selbst."
 showInMenu: false

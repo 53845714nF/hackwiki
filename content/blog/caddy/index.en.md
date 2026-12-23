@@ -3,7 +3,7 @@ title: "Caddy"
 date: 2026-05-14T20:33:01+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/logo.jpg"
+summaryImage: "img/logo.webp"
 keepImageRatio: true
 summary: "Tool tip for reverse proxies: Caddy"
 showInMenu: false

@@ -3,7 +3,7 @@ title: "Volatility CTF 🚩"
 date: 2022-02-18T16:43:21+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/vol.png"
+summaryImage: "img/vol.webp"
 keepImageRatio: true
 summary: "Zusammenfassung eines Volatility CTF"
 showInMenu: false

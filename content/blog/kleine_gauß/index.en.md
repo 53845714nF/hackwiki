@@ -3,7 +3,7 @@ title: "Kleine Gauß 💯"
 date: 2021-09-26T15:22:24+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/Gauß.jpg"
+summaryImage: "img/Gauß.webp"
 keepImageRatio: true
 summary: "Contact with the Gauss Sum Formula in my life."
 showInMenu: false

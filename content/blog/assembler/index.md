@@ -3,7 +3,7 @@ title: "Assembler ⚙️"
 date: 2022-02-19T12:40:27+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/assembler.png"
+summaryImage: "img/assembler.webp"
 keepImageRatio: true
 summary: "Mitschriften The Morpheus Assembler. Beschreibt die Grundstruktur eines Assembler-Programms."
 showInMenu: false

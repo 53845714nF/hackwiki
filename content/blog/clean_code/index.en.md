@@ -3,7 +3,7 @@ title: "Clean Code 🧹"
 date: 2022-02-18T20:44:41+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/clean_code.png"
+summaryImage: "img/clean_code.webp"
 keepImageRatio: true
 summary: "Notes from The Morpheus Clean Code Tutorial. Describes the rules for producing clean and structured code."
 showInMenu: false

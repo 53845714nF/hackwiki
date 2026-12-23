@@ -3,7 +3,7 @@ title: "Hello, World 👋"
 date: 2021-08-27T16:29:12+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/hallowelt.jpg"
+summaryImage: "img/hallowelt.webp"
 keepImageRatio: true
 summary: "My first blog post."
 showInMenu: false

@@ -3,7 +3,7 @@ title: "Hackers and Their Hats 🎩"
 date: 2022-02-13T13:57:51+01:00
 draft: false
 hideLastModified: true
-summaryImage: "img/hackerhat.png"
+summaryImage: "img/hackerhat.webp"
 keepImageRatio: true
 summary: "Hackers and their hats... a brief overview"
 showInMenu: false

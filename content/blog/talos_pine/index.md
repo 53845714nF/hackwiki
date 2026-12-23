@@ -3,7 +3,7 @@ title: "Talos Frankenstein für SOPINE Board"
 date: 2026-10-23T09:57:04+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/talos_pine.jpg"
+summaryImage: "img/talos_pine.webp"
 keepImageRatio: true
 summary: "Wie mich ein LLM dazu brachte, ein Frankenstein-OS zu erstellen"
 showInMenu: false

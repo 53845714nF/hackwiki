@@ -3,7 +3,7 @@ title: "Packer"
 date: 2026-05-08T16:07:49+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/packer.png"
+summaryImage: "img/packer.webp"
 keepImageRatio: true
 summary: "Packer is a tool that enables the creation of machine images."
 showInMenu: false

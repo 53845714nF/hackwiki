@@ -3,7 +3,7 @@ title: "MicroPython Firmware Updaten"
 date: 2025-05-10T13:35:53+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/board.jpg"
+summaryImage: "img/board.webp"
 keepImageRatio: true
 summary: "Eine Anleitung, um MicroPython Firmware zu kompilieren und auf einen China-Clone des PyBoards zu flashen."
 showInMenu: false
@@ -17,7 +17,7 @@ Aber für Leute, die wie ich das Board besitzen und sich fragen, wie sie eine ne
 
 Die Hardware: 
 
-![pic1](./img/board.jpg)
+![pic1](./img/board.webp)
 
 
 Zum Flashen der Firmware benötigen wir: 

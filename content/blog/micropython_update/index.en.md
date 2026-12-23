@@ -3,7 +3,7 @@ title: "MicroPython Firmware Update"
 date: 2025-05-10T13:35:53+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/board.jpg"
+summaryImage: "img/board.webp"
 keepImageRatio: true
 summary: "A guide to compiling MicroPython firmware and flashing it onto a China clone of the PyBoard."
 showInMenu: false
@@ -17,7 +17,7 @@ But for people like me who own the board and wonder how to flash new firmware on
 
 The hardware:
 
-![pic1](img/board.jpg)
+![pic1](img/board.webp)
 
 To flash the firmware, we need:
 
