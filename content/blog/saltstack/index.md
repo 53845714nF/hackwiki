@@ -1,5 +1,5 @@
 ---
-title: "Salt Project"
+title: "Saltstack 🧂"
 date: 2024-09-27T21:22:04+02:00
 draft: false
 hideLastModified: true

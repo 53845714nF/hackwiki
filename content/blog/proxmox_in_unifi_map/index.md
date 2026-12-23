@@ -1,5 +1,5 @@
 ---
-title: "Unifi Karte"
+title: "Unifi Karte 🗺️"
 date: 2024-03-07T21:22:09+01:00
 draft: false
 hideLastModified: true

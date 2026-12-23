@@ -1,5 +1,5 @@
 ---
-title: "Podman Quadlets und Pods"
+title: "Podman Quadlets und Pods 🦭"
 date: 2026-05-14T15:40:45+02:00
 draft: false
 hideLastModified: true
