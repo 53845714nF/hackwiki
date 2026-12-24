@@ -85,5 +85,3 @@ Durch die Automatisierung und die enge Zusammenarbeit von Entwicklung und Betrie
 
 Für alle, die mit Softwareentwicklung und IT-Betrieb zu tun haben, ist es ratsam, sich intensiver mit DevOps zu beschäftigen.
 Es bietet nicht nur einen Weg, um die Effizienz zu steigern, sondern auch, um langfristig wettbewerbsfähig zu bleiben.
-
-Bei Fragen und Anmerkungen gerne melden per Mail, LinkedIn oder GitHub Issue.

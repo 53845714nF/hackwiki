@@ -68,6 +68,3 @@ The third video shows how to establish a connection to a target system with Sliv
 The fourth video shows how Sliver communicates disguised as HTTP (1min):
 
 [![Video shows Sliver disguise](img/Sliver_Tarnung_small.png)](data/4.Sliver-Tarnung.mp4)
-
-
-If you have any questions or want to discuss the topics, feel free to email me.

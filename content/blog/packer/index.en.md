@@ -57,5 +57,3 @@ With the help of cloud-init, you can even install a Salt Minion in the image.
 HashiCorp Packer is a powerful tool for automating and standardizing the creation of machine images. It enables you to build consistent and repeatable machine images for different platforms and cloud providers. Its easy integration into CI/CD pipelines and support for various provisioning tools make it an indispensable tool for DevOps engineers and system administrators.
 
 If you're looking for a way to modernize your infrastructure and automate the image creation process, Packer is definitely worth trying out.
-
-If you have any comments, suggestions or questions, please feel free to contact me via email, LinkedIn or GitHub.

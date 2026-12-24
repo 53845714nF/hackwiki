@@ -211,5 +211,3 @@ Es gibt einen Duckuino, dieser funktioniert bei mir viel besser.
 
 Leider müssen die verschiedenen [Sprachen](https://github.com/whid-injector/WHID/wiki/Keyboards-Layout) beim Erstellen der Firmware hineinkompiliert werden. Das macht den Stick weniger flexibel.
 Das Webinterface ist auch nicht so gut wie das vom WiFi Duck. Der einzige Vorteil ist, dass der Stick selbst bei einem echten Angriff unauffälliger ist.
-
-Bei Fragen und Anmerkungen gerne melden per Mail, LinkedIn oder GitHub Issue.

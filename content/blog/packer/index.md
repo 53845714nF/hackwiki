@@ -73,5 +73,3 @@ Die einfache Integration in CI/CD-Pipelines und die Unterstützung zahlreicher P
 
 Wenn du auf der Suche nach einem Weg bist, um deine Infrastruktur zu modernisieren und den Prozess der Image-Erstellung zu automatisieren,
 solltest du Packer definitiv ausprobieren.
-
-Falls Sie Anmerkungen, Vorschläge oder Fragen haben, können Sie sich gerne per E-Mail, LinkedIn oder GitHub bei mir melden.

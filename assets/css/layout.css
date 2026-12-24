@@ -452,6 +452,12 @@ html.dark-mode .tag-drawer__list a:hover .tag-drawer__count {
   text-align: justify;
 }
 
+.page__feedback {
+  margin-top: 2rem;
+  padding: 1rem 1.5rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
 .page__meta {
   margin-top: 2rem;
   padding-inline: 1.5rem;
@@ -949,6 +955,7 @@ html.dark-mode .back-to-top:hover {
 
   .page__body,
   .post-grid,
+  .page__feedback,
   .page__meta {
     padding-inline: 0;
   }

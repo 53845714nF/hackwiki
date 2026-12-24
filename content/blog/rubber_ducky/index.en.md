@@ -195,5 +195,3 @@ Unfortunately, the different [languages](https://github.com/whid-injector/WHID/w
 This makes the stick less flexible.
 The web interface is also not as good as that of the WiFi Duck.
 The only advantage is that the stick itself is less conspicuous in the event of a real attack.
-
-Feel free to reach out via email, LinkedIn, or GitHub Issues for questions and feedback.

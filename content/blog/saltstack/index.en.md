@@ -126,5 +126,3 @@ With its push-and-pull architecture, the ability to create simple or complex con
 
 ## Further Resources
 - The official [Salt documentation](https://docs.saltproject.io/en/latest/topics/tutorials/).
-
-Feel free to reach out via email, LinkedIn, or GitHub if you have any comments, suggestions, or questions!

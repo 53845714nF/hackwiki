@@ -160,5 +160,3 @@ Key features of a CronJob in Kubernetes:
 
 Example of a CronJob:
 {{< codeFile file="/content/blog/kubernetes/cron.yml" language="yml" title="Cron Job" icon="yml">}}
-
-Feel free to reach out via email, LinkedIn, or GitHub Issues for questions and feedback.

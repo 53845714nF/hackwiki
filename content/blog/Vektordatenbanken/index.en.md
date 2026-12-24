@@ -33,5 +33,3 @@ Finally, there was a brief outlook on topics like benchmarking embedding models 
 * [Solution Sheet](data/Vektordatenbanken_Arbeitsblatt_Lösung.pdf)
 
 A big thank you to everyone who was there yesterday!
-
-If you have any questions or want to discuss the topics, feel free to email me.

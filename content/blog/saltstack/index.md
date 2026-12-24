@@ -132,6 +132,3 @@ und der breiten Betriebssystemunterstützung ist es ein unverzichtbares Tool fü
 - Ein [Blog](https://thorstenkramm.gitbook.io/saltstack/) von Thorsten Kramm, der den Einstieg in Salt erleichtert.
 - Die offizielle [Salt Dokumentation](https://docs.saltproject.io/en/latest/topics/tutorials/).
 - Ein [Vortrag](https://www.youtube.com/watch?v=8ytAHUGponk) zu Salt Stack von Thorsten Kramm. (Leider schon sehr alt.)
-
-
-Falls Sie Anmerkungen, Vorschläge oder Fragen haben, können Sie sich gerne per E-Mail, LinkedIn oder GitHub bei mir melden.

@@ -108,5 +108,3 @@ Then we start the deployment of Ceph:
 {{< codeWide >}}
 cephadm bootstrap --mon-ip 192.168.178.139
 {{< /codeWide >}}
-
-If you have comments, suggestions, or questions, feel free to contact me by email, LinkedIn, or GitHub.

@@ -7,6 +7,12 @@
   <div class="page__body prose">
     {{ partial "content.html" . }}
   </div>
+  {{- if and (eq .Section "blog") site.Params.footer.github }}
+  {{- $repo := printf "https://github.com/%s" site.Params.footer.github.link }}
+  <aside class="page__feedback prose">
+    <p>{{ i18n "feedback" (dict "issues" (printf "%s/issues" $repo) "pulls" (printf "%s/pulls" $repo)) | safeHTML }}</p>
+  </aside>
+  {{- end }}
   {{- if not .Params.hideLastModified }}
   <footer class="page__meta">
     {{ i18n "lastModified" }}: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 January 2006" }}</time>

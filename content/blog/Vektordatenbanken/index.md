@@ -33,5 +33,3 @@ Zum Schluss gab es noch einen kleinen Ausblick auf Themen wie das Benchmarking v
 * [Musterlösung](data/Vektordatenbanken_Arbeitsblatt_Lösung.pdf)
 
 Ein großes Dankeschön an alle, die gestern dabei waren!
-
-Wenn ihr noch Fragen habt oder über die Themen diskutieren wollt, meldet euch gerne per Mail bei mir.

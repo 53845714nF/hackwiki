@@ -77,5 +77,3 @@ teams can respond faster to changes, minimize errors, and deliver higher-quality
 
 For anyone involved in software development or IT operations, it’s worthwhile to dive deeper into DevOps.
 Not only does it offer a way to boost efficiency, but it also helps maintain a competitive edge in the long term.
-
-Feel free to reach out with questions or feedback via email, LinkedIn, or GitHub Issue!

@@ -150,5 +150,3 @@ Terraform hat mich beeindruckt.
 Der Einstieg war überraschend einfach, und ich konnte in kürzester Zeit Infrastruktur bereitstellen.
 Besonders die Fähigkeit, Infrastruktur skalierbar und wiederholbar zu verwalten,
 macht Terraform für zukünftige Projekte sehr interessant.
-
-Falls Sie Anmerkungen, Vorschläge oder Fragen haben, können Sie sich gerne per E-Mail, LinkedIn oder GitHub bei mir melden.
