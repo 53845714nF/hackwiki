@@ -1,6 +1,6 @@
 ---
 title: "Salt Automation: A Winter's Tale 🎅"
-date: 2026-12-13T11:28:31+01:00
+date: 2026-12-26T16:00:31+01:00
 draft: false
 hideLastModified: true
 summaryImage: "img/salt_automation.webp"

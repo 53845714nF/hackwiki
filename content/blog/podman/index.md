@@ -3,7 +3,7 @@ title: "Podman Quadlets und Pods 🦭"
 date: 2026-05-14T15:40:45+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/logo.webp"
+summaryImage: "img/podman.jpg"
 keepImageRatio: true
 summary: "In diesem Post wird gezeigt, wie man Podman Quadlets rootless und Pods unter Debian betreiben kann."
 showInMenu: false

@@ -3,7 +3,7 @@ title: "Kubernetes Resources 🚢"
 date: 2024-09-26T16:00:00+02:00
 draft: false
 hideLastModified: true
-summaryImage: "img/kubernetes.webp"
+summaryImage: "img/kubernetes.jpg"
 keepImageRatio: true
 summary: "A brief overview of the most important Kubernetes resources."
 showInMenu: false

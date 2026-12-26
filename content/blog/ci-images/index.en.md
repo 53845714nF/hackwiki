@@ -1,6 +1,6 @@
 ---
 title: "Build Your Own CI Images 🏗️"
-date: 2026-12-23T14:36:40+01:00
+date: 2026-12-26T16:36:40+01:00
 draft: false
 hideLastModified: true
 summaryImage: "img/ci-images.webp"
