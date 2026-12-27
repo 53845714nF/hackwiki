@@ -30,7 +30,7 @@ params:
     linkPosition: "menu+footer"
     linkText: "Startseite"
     title: HACKWIKI
-    subtitle:  Persönlicher Blog von Sebastian Feustel
+    subtitle: "Der persönliche Blog von Sebastian Feustel\nrund um DevOps, IT-Sicherheit, Homelab und Programmierung"
     image: "/images/hackwiki_klein.png"
     imageWidth: 500px
 
@@ -61,7 +61,7 @@ languages:
         linkPosition: "menu+footer"
         linkText: Homepage
         title: HACKWIKI
-        subtitle: Personal blog from Sebastian Feustel
+        subtitle: "The personal blog of Sebastian Feustel\nexploring DevOps, IT security, homelabs and programming"
         image: "/images/hackwiki_klein.png"
         imageWidth: 500px
       

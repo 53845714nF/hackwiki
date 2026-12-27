@@ -6,7 +6,14 @@
     {{- with $h.subtitle }}<p class="landing__subtitle">{{ . }}</p>{{ end }}
   </div>
   {{- with resources.Get $h.image }}
-  <img class="landing__image" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Hackwiki"{{ with $h.imageWidth }} style="--hero-image-width: {{ . }}"{{ end }}>
+  {{- /* Das Bild ist Platzhalter und Fallback, die 3D-Szene lädt assets/ts/components/brain-jar.ts nach. */}}
+  {{- $opts := dict "targetPath" "js/brain-jar.js" "format" "esm" "target" "es2020" "minify" hugo.IsProduction }}
+  {{- $module := resources.Get "js/brain-jar/scene.js" | js.Build $opts | fingerprint }}
+  {{- $model := resources.Get "models/brain-jar.glb" | fingerprint }}
+  {{- $banner := resources.Get "images/brain-banner.webp" | fingerprint }}
+  <brain-jar class="landing__image" data-module="{{ $module.RelPermalink }}" data-model="{{ $model.RelPermalink }}" data-banner="{{ $banner.RelPermalink }}"{{ with $h.imageWidth }} style="--hero-image-width: {{ . }}"{{ end }}>
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Hackwiki">
+  </brain-jar>
   {{- end }}
 </section>
 {{- end -}}
