@@ -1,15 +1,50 @@
+{{- /*
+  SEO- und Vorschau-Metadaten: Beschreibung, canonical, hreflang,
+  OpenGraph, Twitter-Card und strukturierte Daten (JSON-LD).
+*/ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $description := .RawSummary | default site.Params.homepage.subtitle -}}
-{{- with $description }}
-<meta name="description" content="{{ . | plainify }}">
+
+{{- $description := .RawSummary -}}
+{{- if and (not $description) (eq .Kind "term") -}}
+  {{- $description = i18n "tagDescription" (dict "tag" .Title) -}}
+{{- end -}}
+{{- $description = $description | default site.Params.homepage.subtitle | plainify | htmlUnescape -}}
+{{- $description = trim (replaceRE `\s+` " " $description) " " }}
+<meta name="description" content="{{ $description }}">
+
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsTranslated }}
+  {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{- if eq .Language.Lang "de" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+    {{- end }}
+  {{- end }}
 {{- end }}
 
-{{- if .IsPage }}
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+{{- $title := cond .IsHome site.Title .Title -}}
+{{- $locales := dict "de" "de_DE" "en" "en_US" }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="{{ index $locales site.Language.Lang }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ index $locales .Language.Lang }}">
+{{- end }}
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{{ .Title }}">
-<meta property="og:description" content="{{ .RawSummary | default "" | plainify }}">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+  {{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+  {{- end }}
+{{- end }}
 
 {{- $image := "" -}}
 {{- with .Params.summaryImage -}}
@@ -18,15 +53,53 @@
 {{- if not $image -}}
   {{- $image = resources.Get site.Params.summary.defaultImage -}}
 {{- end -}}
+{{- with $image }}{{ $image = .Resize "600x" }}{{ end -}}
 {{- with $image }}
-  {{- $image = .Resize "600x" }}
-  {{- if $.Params.keepImageRatio }}
-<meta property="og:image:width" content="{{ $image.Width }}">
-<meta property="og:image:height" content="{{ $image.Height }}">
-  {{- else }}
-<meta property="og:image:width" content="375">
-<meta property="og:image:height" content="250">
-  {{- end }}
-<meta property="og:image" content="{{ $image.Permalink }}">
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- else }}
+<meta name="twitter:card" content="summary">
+{{- end }}
+
+{{- $f := site.Params.footer -}}
+{{- $author := dict
+  "@type" "Person"
+  "name" site.Params.author
+  "url" (absURL "/")
+  "sameAs" (slice
+    (printf "https://www.linkedin.com/%s" $f.linkedin.link)
+    (printf "https://github.com/%s" (index (split $f.github.link "/") 0)))
+-}}
+{{- $ld := "" -}}
+{{- if .IsHome -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "WebSite"
+    "name" site.Title
+    "url" .Permalink
+    "description" $description
+    "inLanguage" site.Language.Lang
+    "author" $author
+  -}}
+{{- else if $isPost -}}
+  {{- $ld = dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $description
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "inLanguage" site.Language.Lang
+    "author" $author
+  -}}
+  {{- with $image }}{{ $ld = merge $ld (dict "image" .Permalink) }}{{ end -}}
+  {{- with .Params.tags }}{{ $ld = merge $ld (dict "keywords" .) }}{{ end -}}
+{{- end -}}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}

@@ -21,3 +21,5 @@
   translation: "Homepage"
 - id: feedback
   translation: '💬 Feel free to send comments by e-mail, the address is at the bottom of the page. You can also create <a href="{{ .issues }}" rel="noopener" target="_blank">issues</a> and <a href="{{ .pulls }}" rel="noopener" target="_blank">pull requests</a> on GitHub.'
+- id: tagDescription
+  translation: "All Hackwiki articles tagged {{ .tag }}."

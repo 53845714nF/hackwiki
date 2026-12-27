@@ -9,10 +9,16 @@ DefaultContentLanguage: de
 
 disableKinds: ["RSS"]
 
+# Vorlage: layouts/robots.txt
+enableRobotsTXT: true
+
 Taxonomies:
   tag: "tags"
 
 params:
+  # Autor für die strukturierten Daten (JSON-LD)
+  author: "Sebastian Feustel"
+
   # Bilder ab hier liegen in assets/ (resources.Get), nicht in static/
   favicon: "/images/favicon.png"
 
