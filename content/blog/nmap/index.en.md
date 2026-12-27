@@ -1,5 +1,5 @@
 ---
-title: "Nmap for CTFs 🗺️"
+title: "Nmap for CTFs 👁️"
 date: 2026-12-26T14:09:50+01:00
 draft: false
 hideLastModified: true
