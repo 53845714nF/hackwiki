@@ -10,7 +10,7 @@ showInMenu: false
 tags: ["HomeLab"]
 ---
 
-# Overview of Home Server and Home Lab
+## Overview of Home Server and Home Lab
 
 In this blog post, I would like to give you a brief overview of what is behind the terms home server and home lab.
 

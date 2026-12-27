@@ -27,7 +27,7 @@ Der Home Server wird also für den privaten Einsatz genutzt und ist somit im pro
 - Weniger Dienste 🖨️💾🎬
 - Im produktiven Einsatz 🏋
 
-# Das Home Lab 🏠🔬🧪
+## Das Home Lab 🏠🔬🧪
 
 Einer der bekanntesten Orte im Internet, wo sich alles um Home Labs dreht, ist wohl [Subreddit Homelab](https://www.reddit.com/r/homelab/).
 

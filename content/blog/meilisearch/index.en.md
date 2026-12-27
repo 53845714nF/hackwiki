@@ -134,4 +134,4 @@ The indexes are the data that Meilisearch will search. In this case, it's the `u
 
 ## Testing the Search 🔍
 
-At the URL http://<meilisearch-url>:7700, I can now test the search and see if it works as I expect.
+At the URL `http://<meilisearch-url>:7700`, I can now test the search and see if it works as I expect.

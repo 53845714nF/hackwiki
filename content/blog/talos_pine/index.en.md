@@ -10,9 +10,6 @@ showInMenu: false
 tags: ["Hardware", "Kubernetes"]
 ---
 
-
-# Talos on the SOPINE Board: Building a Frankenstein System with AI
-
 I wanted to try running Talos on my [SOPINE Board](https://pine64.org/devices/sopine/).
 
 The [Talos Image Factory](https://factory.talos.dev/) provides an image for Pine64, but it is not entirely clear which specific board this image is intended for.

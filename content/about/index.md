@@ -1,14 +1,14 @@
 ---
 title: "Über mich"
 date: 2019-06-17T23:53:00+01:00
-draft: true
+draft: false
 hideLastModified: true
 showInMenu: true
 ---
 
 Hallo, ich bin Sebastian – Informatiker mit einem Masterabschluss in Informatik
 und einer Ausbildung zum Fachinformatiker für Systemintegration.
-Meine Schwerpunkteliegt liegt auf DevOps bzw. DevSecOps und IT-Sicherheit, zudem habe ich ein fabel für klasische Linux-Administration.
+Mein Schwerpunkt liegt auf DevOps bzw. DevSecOps und IT-Sicherheit, zudem habe ich ein Faible für klassische Linux-Administration.
 
 
 ### Masterstudium
