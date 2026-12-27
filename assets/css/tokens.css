@@ -109,7 +109,8 @@ code-block,
 code-tabs,
 code-file,
 ascii-term,
-tag-drawer {
+tag-drawer,
+site-search {
   display: block;
 }
 

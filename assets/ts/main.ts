@@ -6,6 +6,7 @@ import { CodeBlock } from './components/code-block';
 import { CodeFile } from './components/code-file';
 import { CodeTabs } from './components/code-tabs';
 import { DropDown } from './components/drop-down';
+import { SiteSearch } from './components/site-search';
 import { TagDrawer } from './components/tag-drawer';
 import { ThemeToggle } from './components/theme-toggle';
 import { initTheme } from './lib/theme';
@@ -13,6 +14,7 @@ import { initTheme } from './lib/theme';
 const components: Record<string, CustomElementConstructor> = {
   'theme-toggle': ThemeToggle,
   'tag-drawer': TagDrawer,
+  'site-search': SiteSearch,
   'drop-down': DropDown,
   'back-to-top': BackToTop,
   'code-block': CodeBlock,

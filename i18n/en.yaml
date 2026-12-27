@@ -23,3 +23,17 @@
   translation: '💬 Feel free to send comments by e-mail, the address is at the bottom of the page. You can also create <a href="{{ .issues }}" rel="noopener" target="_blank">issues</a> and <a href="{{ .pulls }}" rel="noopener" target="_blank">pull requests</a> on GitHub.'
 - id: tagDescription
   translation: "All Hackwiki articles tagged {{ .tag }}."
+- id: searchClear
+  translation: "Clear search"
+- id: searchPlaceholder
+  translation: "Search articles …"
+- id: searchOne
+  translation: "1 result"
+- id: searchMany
+  translation: "%d results"
+- id: searchNone
+  translation: "No results for “%s”."
+- id: searchSimilar
+  translation: "Did you mean “%s”?"
+- id: searchError
+  translation: "The search index could not be loaded."

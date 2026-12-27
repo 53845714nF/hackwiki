@@ -9,6 +9,16 @@ DefaultContentLanguage: de
 
 disableKinds: ["RSS"]
 
+# Suchindex pro Sprache (/search.json, /en/search.json), Vorlage: layouts/index.searchindex.json
+outputFormats:
+  searchindex:
+    mediaType: application/json
+    baseName: search
+    isPlainText: true
+    notAlternative: true
+outputs:
+  home: ["html", "searchindex"]
+
 # Vorlage: layouts/robots.txt
 enableRobotsTXT: true
 

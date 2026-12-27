@@ -1,0 +1,155 @@
+/* ==========================================================================
+   Suche auf der Blog-Übersicht (partials/site/search.html)
+   ========================================================================== */
+
+.site-search {
+  margin-bottom: 1.5rem;
+  padding-inline: 1.5rem;
+  font-family: var(--font-ui);
+}
+
+/* display der Klassen würde das hidden-Attribut sonst überstimmen */
+.site-search [hidden],
+.post-grid[hidden] {
+  display: none;
+}
+
+.site-search__bar {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--card-bg);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.site-search__bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.site-search__bar > .svg-icon {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.site-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--heading-color);
+  /* unter 16px zoomt iOS beim Fokussieren */
+  font: inherit;
+  font-size: 1.05rem;
+}
+
+.site-search__input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.site-search__key {
+  padding: .1rem .45rem;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+.site-search__bar:focus-within .site-search__key {
+  display: none;
+}
+
+.site-search__clear {
+  display: inline-flex;
+  padding: .25rem;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.site-search__clear:hover {
+  color: var(--accent);
+}
+
+.site-search__status {
+  padding: .75rem 1rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+  overflow-wrap: anywhere;
+}
+
+.site-search__status:empty {
+  display: none;
+}
+
+.site-search__results {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-s);
+  background: var(--card-bg);
+  list-style: none;
+}
+
+.site-search__results li + li {
+  border-top: 1px solid var(--border-color);
+}
+
+.site-search__result {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  padding: .85rem 1rem;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.site-search__result:hover,
+.site-search__result:focus-visible {
+  background: var(--hover-bg);
+  outline: none;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.site-search__title {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+.site-search__text {
+  font-size: .9rem;
+}
+
+.site-search__tags {
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+
+.site-search mark {
+  border-radius: 2px;
+  background: rgba(100, 149, 237, .28);
+  color: inherit;
+}
+
+html.dark-mode .site-search__bar:focus-within {
+  box-shadow: 0 0 0 1px var(--neon), 0 0 24px -6px var(--neon-glow);
+}
+
+html.dark-mode .site-search mark {
+  background: rgba(57, 255, 20, .18);
+  color: var(--neon);
+}
+
+@media (hover: none) {
+  .site-search__key {
+    display: none;
+  }
+}

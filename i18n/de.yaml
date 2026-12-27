@@ -23,3 +23,17 @@
   translation: '💬 Kommentare gerne per E-Mail, die Adresse steht unten auf der Seite. Außerdem könnt ihr auf GitHub <a href="{{ .issues }}" rel="noopener" target="_blank">Issues</a> und <a href="{{ .pulls }}" rel="noopener" target="_blank">Pull Requests</a> erstellen.'
 - id: tagDescription
   translation: "Alle Hackwiki-Artikel zum Stichwort {{ .tag }}."
+- id: searchClear
+  translation: "Suche leeren"
+- id: searchPlaceholder
+  translation: "Artikel durchsuchen …"
+- id: searchOne
+  translation: "1 Treffer"
+- id: searchMany
+  translation: "%d Treffer"
+- id: searchNone
+  translation: "Keine Treffer für „%s“."
+- id: searchSimilar
+  translation: "Meintest du „%s“?"
+- id: searchError
+  translation: "Der Suchindex konnte nicht geladen werden."

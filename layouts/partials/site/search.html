@@ -1,0 +1,24 @@
+{{- /*
+  Suchfeld der Blog-Übersicht. Treffer ersetzen die Karten (data-target), solange etwas eingegeben ist.
+  Den Index (layouts/index.searchindex.json) lädt assets/ts/components/site-search.ts erst beim Fokussieren.
+*/ -}}
+{{- with site.Home.OutputFormats.Get "searchindex" }}
+<noscript><style>site-search { display: none; }</style></noscript>
+<site-search class="site-search"
+  data-index="{{ .RelPermalink }}"
+  data-target="posts"
+  data-single="{{ i18n "searchOne" }}"
+  data-many="{{ i18n "searchMany" }}"
+  data-none="{{ i18n "searchNone" }}"
+  data-similar="{{ i18n "searchSimilar" }}"
+  data-error="{{ i18n "searchError" }}">
+  <form class="site-search__bar" role="search">
+    {{ partial "svg.html" "search" }}
+    <input class="site-search__input" type="text" name="q" placeholder="{{ i18n "searchPlaceholder" }}" aria-label="{{ i18n "searchPlaceholder" }}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <kbd class="site-search__key" aria-hidden="true">/</kbd>
+    <button class="site-search__clear" type="button" aria-label="{{ i18n "searchClear" }}" hidden>{{ partial "svg.html" "close" }}</button>
+  </form>
+  <p class="site-search__status" role="status"></p>
+  <ul class="site-search__results" hidden></ul>
+</site-search>
+{{- end }}

@@ -1,0 +1,19 @@
+{{- /*
+  Suchindex für <site-search>, einer pro Sprache: /search.json und /en/search.json.
+  Buttons (z. B. "Kopieren") gehören nicht zum durchsuchbaren Text.
+*/ -}}
+{{- $docs := slice -}}
+{{- range where site.RegularPages "Section" "blog" -}}
+  {{- $html := replaceRE `(?s)<button\b.*?</button>` " " (string .Content) -}}
+  {{- /* Leerzeichen vor Block-Tags, sonst kleben Überschrift und Absatz zusammen */ -}}
+  {{- $html = replaceRE `(</?(?:p|h[1-6]|li|ul|ol|div|pre|td|th|tr|br|blockquote|code-block|code-file|code-tabs)\b)` " $1" $html -}}
+  {{- $text := $html | plainify | htmlUnescape -}}
+  {{- $docs = $docs | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "tags" (.Params.tags | default slice)
+    "summary" (.RawSummary | plainify | htmlUnescape)
+    "text" (trim (replaceRE `\s+` " " $text) " ")
+  ) -}}
+{{- end -}}
+{{- $docs | jsonify (dict "noHTMLEscape" true) -}}
