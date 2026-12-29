@@ -37,6 +37,8 @@
   translation: "Did you mean “%s”?"
 - id: searchError
   translation: "The search index could not be loaded."
+- id: imprint
+  translation: "Legal Notice"
 - id: privacy
   translation: "Privacy"
 - id: videoTitle

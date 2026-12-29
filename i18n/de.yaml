@@ -37,6 +37,8 @@
   translation: "Meintest du „%s“?"
 - id: searchError
   translation: "Der Suchindex konnte nicht geladen werden."
+- id: imprint
+  translation: "Impressum"
 - id: privacy
   translation: "Datenschutz"
 - id: videoTitle

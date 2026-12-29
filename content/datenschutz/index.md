@@ -20,6 +20,9 @@ Stand: 29. Dezember 2026
 Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:
 
 Sebastian Feustel \
+c/o Online-Impressum 14742 \
+Europaring 90 \
+53757 Sankt Augustin \
 E-Mail: blog[at]hackwiki.de
 
 ## Hosting bei GitHub Pages

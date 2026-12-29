@@ -23,6 +23,10 @@ This is a translation. The [German version](/datenschutz/) is authoritative.
 The controller within the meaning of the General Data Protection Regulation (GDPR) is:
 
 Sebastian Feustel \
+c/o Online-Impressum 14742 \
+Europaring 90 \
+53757 Sankt Augustin \
+Germany \
 Email: blog[at]hackwiki.de
 
 ## Hosting on GitHub Pages
