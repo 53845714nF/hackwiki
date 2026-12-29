@@ -37,3 +37,13 @@
   translation: "Meintest du „%s“?"
 - id: searchError
   translation: "Der Suchindex konnte nicht geladen werden."
+- id: privacy
+  translation: "Datenschutz"
+- id: videoTitle
+  translation: "YouTube-Video"
+- id: videoLoad
+  translation: "Video laden"
+- id: videoNote
+  translation: "Beim Laden werden Daten (z. B. deine IP-Adresse) an YouTube/Google übertragen, auch in die USA. Mit dem Klick willigst du ein."
+- id: videoLink
+  translation: "Auf YouTube ansehen"

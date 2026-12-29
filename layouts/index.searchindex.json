@@ -5,6 +5,8 @@
 {{- $docs := slice -}}
 {{- range where site.RegularPages "Section" "blog" -}}
   {{- $html := replaceRE `(?s)<button\b.*?</button>` " " (string .Content) -}}
+  {{- /* Einwilligungshinweis der YouTube-Videos ist kein Artikeltext */ -}}
+  {{- $html = replaceRE `(?s)<yt-video\b.*?</yt-video>` " " $html -}}
   {{- /* Leerzeichen vor Block-Tags, sonst kleben Überschrift und Absatz zusammen */ -}}
   {{- $html = replaceRE `(</?(?:p|h[1-6]|li|ul|ol|div|pre|td|th|tr|br|blockquote|code-block|code-file|code-tabs)\b)` " $1" $html -}}
   {{- $text := $html | plainify | htmlUnescape -}}

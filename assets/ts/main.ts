@@ -9,6 +9,7 @@ import { DropDown } from './components/drop-down';
 import { SiteSearch } from './components/site-search';
 import { TagDrawer } from './components/tag-drawer';
 import { ThemeToggle } from './components/theme-toggle';
+import { YtVideo } from './components/yt-video';
 import { initTheme } from './lib/theme';
 
 const components: Record<string, CustomElementConstructor> = {
@@ -22,6 +23,7 @@ const components: Record<string, CustomElementConstructor> = {
   'code-file': CodeFile,
   'ascii-term': AsciiTerm,
   'brain-jar': BrainJar,
+  'yt-video': YtVideo,
 };
 
 for (const [name, ctor] of Object.entries(components)) {

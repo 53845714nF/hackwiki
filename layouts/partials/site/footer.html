@@ -17,6 +17,9 @@
         {{- with site.GetPage "/credits" }}
         <li><a href="{{ .RelPermalink }}">{{ partial "svg.html" "heart" }}{{ i18n "credits" }}</a></li>
         {{- end }}
+        {{- with site.GetPage "/datenschutz" }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "svg.html" "shield" }}{{ i18n "privacy" }}</a></li>
+        {{- end }}
         {{- with site.GetPage "/tags" }}
         <li><a href="{{ .RelPermalink }}">{{ partial "svg.html" "tag" }}{{ i18n "allTags" }}</a></li>
         {{- end }}

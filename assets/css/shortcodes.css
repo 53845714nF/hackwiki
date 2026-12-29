@@ -507,6 +507,37 @@ html.dark-mode .callout--info {
   border: 0;
   border-radius: 4px;
 }
+.video__consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--card-bg-2);
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.video__load {
+  padding: .5rem 1rem;
+  border: 1px solid var(--link-color);
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--link-color);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.video__load:hover {
+  background: var(--hover-bg);
+}
+/* Ohne JavaScript bleibt nur der Link zum Video */
+yt-video:not(:defined) .video__load {
+  display: none;
+}
 html.dark-mode .video iframe {
   border: 1px solid var(--border-color);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, .9);
